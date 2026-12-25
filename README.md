@@ -12,7 +12,7 @@
 | `audit-harness2/` | 审计 Harness | 沙箱执行、规则审计、与编码侧的回修闭环 |
 | `HarnessFlow/` | 编排入口 | 工作区约定、阶段状态机、**两端人工门禁**（不自动跳过） |
 
-## 亮点（建议从这里讲）
+## 亮点
 
 1. **编排克制**：只约定 workspace / stage / 原生命令透传，避免做成「第二套编排内核」。
 2. **人机门禁**：`confirm-baseline` 与 `confirm-gate` 强制人工决策；`inconclusive` 时不盲目 `code-fix`。
@@ -39,7 +39,7 @@ Copy-Item config.example.ps1 config.local.ps1
 
 更细的启动步骤见 [`HarnessFlow/README.md`](./HarnessFlow/README.md) 与各子目录 README。
 
-## 使用边界（分寸）
+## 使用边界
 
 - 依赖本机 Docker / 模型 API / Codex 等外部条件；缺依赖时链路会降级或失败，属预期。
 - 种子账号、演示 Token 预算、规则包等服务于**可演示性**，不代表生产级多租户/合规方案。
