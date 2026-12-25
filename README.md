@@ -1,7 +1,7 @@
 # HarnessFlow
 
 > 工程练习仓库：把「需求澄清 → 编码执行 → 审计回修」串成一条可演示流水线。  
-> **定位是可复现的技术验证与面试作品**，不是已上线的生产交付系统。
+
 
 薄编排层 `HarnessFlow/` 用 Makefile + PowerShell 串联三个相对独立的子系统，**不合并代码、不重写**各子系统内部的 Job / Worker：
 
@@ -11,13 +11,6 @@
 | `coding-harness-1base/` | 编码 Agent | Planner/Executor 边界、失败重试与产物治理 |
 | `audit-harness2/` | 审计 Harness | 沙箱执行、规则审计、与编码侧的回修闭环 |
 | `HarnessFlow/` | 编排入口 | 工作区约定、阶段状态机、**两端人工门禁**（不自动跳过） |
-
-## 亮点
-
-1. **编排克制**：只约定 workspace / stage / 原生命令透传，避免做成「第二套编排内核」。
-2. **人机门禁**：`confirm-baseline` 与 `confirm-gate` 强制人工决策；`inconclusive` 时不盲目 `code-fix`。
-3. **子系统可拆可合**：三个 Harness 各自有完整 README；本仓库把路径关系理顺，方便一次 clone 演示全链路。
-4. **失败可回修**：审计 fail → 编码 `update` → 再审计，体现闭环而不是单次生成。
 
 ## 仓库结构
 
@@ -42,4 +35,4 @@ Copy-Item config.example.ps1 config.local.ps1
 
 ## License / 用途
 
-个人学习与面试演示用途。若引用思路，请注明来源并自行评估安全与合规。
+个人学习用途。
