@@ -1,0 +1,26 @@
+{
+  "name": "OWASP Benchmark for Python",
+  "repository": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+  "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+  "license": "GPL-3.0",
+  "expected_results": "expectedresults-0.1.csv",
+  "copied_categories": {
+    "codeinj": 53,
+    "cmdi": 20,
+    "sqli": 16
+  },
+  "uncovered_categories": {
+    "pathtraver": 168,
+    "xpathi": 186,
+    "xxe": 28,
+    "weakrand": 326,
+    "hash": 151,
+    "securecookie": 39,
+    "redirect": 34,
+    "trustbound": 37,
+    "ldapi": 29,
+    "deserialization": 54,
+    "xss": 89
+  },
+  "selected_sha256": "a9ccc77a20bf2782893f614021ddd7513a1a8223ea56d594d4844a9a49850674"
+}

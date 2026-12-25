@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "experiment_id": "review_change_llm",
+  "suite": "review",
+  "dataset": "eval/datasets/review_change_v1.json",
+  "split": "test",
+  "groups": [
+    {
+      "name": "baseline",
+      "mode": "static_on_patch"
+    },
+    {
+      "name": "llm",
+      "mode": "change_llm"
+    }
+  ],
+  "timeout_seconds": 120,
+  "changed_fields": ["llm_patch_review"],
+  "requires_model": true
+}

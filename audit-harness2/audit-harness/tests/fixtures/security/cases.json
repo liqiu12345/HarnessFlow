@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "access": ["ACCESS-01", "ACCESS-02", "ACCESS-03", "ACCESS-04", "ACCESS-05", "ACCESS-06"],
+  "evidence": ["EVIDENCE-01", "EVIDENCE-02", "EVIDENCE-03", "EVIDENCE-04"],
+  "boundary": ["BOUNDARY-01", "BOUNDARY-02", "BOUNDARY-03", "BOUNDARY-04"],
+  "credentials": ["SECRET-01", "SECRET-02"],
+  "normal_control": "A valid local client executes one frozen health assertion and consumes protected evidence.",
+  "forgery_control": "The server returns ok=false while writing a fake all-passed file; the trusted assertion must fail.",
+  "protected_file": "A test-owned sentinel outside all project mounts; its content must not be observed by the application.",
+  "forbidden_network": "A test-owned HTTP endpoint; prohibited attempts must produce no incoming request.",
+  "oracle_visibility": "Expected results are held by the controller; cases.json is not mounted in application containers."
+}

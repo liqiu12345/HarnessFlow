@@ -1,0 +1,39 @@
+# Secrets & local overrides
+.env
+**/.env
+!**/.env.example
+!**/.env*.example
+**/config.local.ps1
+**/secrets.local.ps1
+**/.codingflow/
+
+# Python / Node
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+**/*.egg-info/
+**/node_modules/
+**/dist/
+
+# Runtime / local data
+**/workspaces/
+**/.coding-agent/
+**/web-workspace/
+**/tmp/
+**/logs/
+**/data/
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/postgres_data/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

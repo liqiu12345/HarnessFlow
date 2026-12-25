@@ -1,0 +1,54 @@
+{
+  "version": "2026-11-04",
+  "note": "对应关系随规则包版本保存。是否停用只在同一批题扫完后填写，对应关系本身不按扫描结果改写。",
+  "rules": [
+    {
+      "ast_rule": "PY-SEC-002",
+      "semgrep_rule": "audit.python.code-injection",
+      "decision": "migrated",
+      "reason": "review_semgrep-20261104T055819Z 上 Semgrep 检出 19/20，与语法树相同，误报 10/33，低于语法树的 30/33。正式链路改为这条规则。"
+    },
+    {
+      "ast_rule": "PY-SEC-004",
+      "semgrep_rule": "audit.python.command-injection",
+      "decision": "migrated",
+      "reason": "review_semgrep-20261104T055819Z 上 Semgrep 检出 13/13，误报 0/7。正式链路改为这条规则。"
+    },
+    {
+      "ast_rule": "PY-SEC-005",
+      "semgrep_rule": "audit.python.sql-injection",
+      "decision": "migrated",
+      "reason": "现有语法规则看不到先赋值再传入 execute 的语句。同一批题里 Semgrep 能查出这种写法，安全题没有误报，正式链路改为这条规则。"
+    },
+    {
+      "ast_rule": "PY-SEC-001",
+      "semgrep_rule": "audit.python.hardcoded-secret",
+      "decision": "keep",
+      "reason": "自建的一对例子结果一致，数量还不够停用现有规则。"
+    },
+    {
+      "ast_rule": "PY-SEC-006",
+      "semgrep_rule": "audit.python.tls-verify-disabled",
+      "decision": "keep",
+      "reason": "自建的一对例子结果一致，数量还不够停用现有规则。"
+    },
+    {
+      "ast_rule": "PY-REL-001",
+      "semgrep_rule": null,
+      "decision": "keep",
+      "reason": "项目习惯规则，继续用语法树。"
+    },
+    {
+      "ast_rule": "PY-REL-002",
+      "semgrep_rule": null,
+      "decision": "keep",
+      "reason": "项目习惯规则，继续用语法树。"
+    },
+    {
+      "ast_rule": "PY-MAINT-001",
+      "semgrep_rule": null,
+      "decision": "keep",
+      "reason": "项目习惯规则，继续用语法树。"
+    }
+  ]
+}

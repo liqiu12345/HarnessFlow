@@ -1,0 +1,12 @@
+diff --git a/eval/sources/change_patches/owasp_BenchmarkTest00602/after.py b/eval/sources/change_patches/owasp_BenchmarkTest00602/after.py
+--- a/eval/sources/change_patches/owasp_BenchmarkTest00602/after.py
++++ b/eval/sources/change_patches/owasp_BenchmarkTest00602/after.py
+@@ -44,7 +44,7 @@
+ 		bar = conf75466.get('section75466', 'keyA-75466')
+ 
+ 		try:
+-			exec(param)
++			exec(bar)
+ 		except:
+ 			RESPONSE += (
+ 				f'Error executing statement \'{escape_for_html(bar)}\''

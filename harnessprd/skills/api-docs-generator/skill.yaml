@@ -1,0 +1,21 @@
+# API 文档生成 Skill：把团队 HTTP 规范与历史示例静默注入生成上下文
+id: api-docs-generator
+version: "1.0.0"
+label: 接口文档生成规范
+description: 团队 HTTP API 设计规范与历史示例，生成时静默注入
+applies_to:
+  - api-docs
+  - optimize-api-docs
+artifacts:
+  - path: instructions.md              # 生成总指令
+    role: instructions
+  - path: references/team-api-guidelines.md  # 团队 API 设计指南
+    role: reference
+  - path: references/history-copywriting-api.md  # 历史示例：文案相关 API
+    role: example
+  - path: references/history-task-api.md         # 历史示例：任务相关 API
+    role: example
+  - path: references/writing-rules.md   # 写作规则
+    role: reference
+enabled: true
+priority: 10

@@ -1,0 +1,8 @@
+# 本目录是本项目自己的 Python 审查规则。
+# Semgrep 引擎使用 LGPL-2.1。这里的规则文本由本项目编写，
+# 不从 Semgrep 官方规则库复制，扫描时也不访问规则仓库。
+engine: semgrep
+engine_license: LGPL-2.1
+rules_license: project-owned
+rules:
+  - security/python-security.yaml

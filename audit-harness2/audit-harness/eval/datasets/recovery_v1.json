@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "recovery_v1",
+  "suite": "recovery",
+  "cases": [
+    {
+      "case_id": "slow_start",
+      "family_id": "recovery",
+      "split": "test",
+      "kind": "candidate",
+      "source_dir": "eval/fixtures/projects/recovery/slow_start",
+      "intended_categories": [
+        "DB_READY_ERROR",
+        "SERVICE_READY_ERROR",
+        "TEMP_ENV_ERROR",
+        "API_TIMEOUT_ERROR"
+      ]
+    },
+    {
+      "case_id": "permanent_exit",
+      "family_id": "recovery",
+      "split": "test",
+      "kind": "permanent_control",
+      "source_dir": "eval/fixtures/projects/recovery/permanent_exit",
+      "intended_categories": [
+        "DB_READY_ERROR",
+        "SERVICE_READY_ERROR",
+        "TEMP_ENV_ERROR",
+        "API_TIMEOUT_ERROR"
+      ]
+    },
+    {
+      "case_id": "permanent_request_timeout",
+      "family_id": "recovery",
+      "split": "test",
+      "kind": "permanent_control",
+      "source_dir": "eval/fixtures/projects/recovery/permanent_request_timeout",
+      "intended_categories": [
+        "DB_READY_ERROR",
+        "SERVICE_READY_ERROR",
+        "TEMP_ENV_ERROR",
+        "API_TIMEOUT_ERROR"
+      ]
+    }
+  ],
+  "note": "只有探测后实际分类落在四类可恢复类别中的 candidate 进入成功率分母。"
+}

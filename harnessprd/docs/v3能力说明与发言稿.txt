@@ -1,0 +1,73 @@
+HarnessPRD V3 八项能力——说明 + 应届生发言稿
+============================================
+
+一、能力清单与代码落点
+--------------------
+1) Supervisor-Worker 分层
+   backend/services/graphs/prd_graph.py
+   Supervisor 只输出 next/brief；Worker 禁止抢路由；turn_budget 耗尽强制收束
+
+2) MCP（Server + Client）
+   Server: backend/mcp_server.py
+   Client: backend/services/mcp_client.py → mcp_ext/utility_server.py
+   CLI: python -m services.mcp_client list|call
+   API: /api/mcp/*
+
+3) HITL
+   图内 interrupt + Command(resume=...)；runner 桥接 WS
+   Harness 失败且图内未人审时，可强制再进人审
+
+4) Harness 断言
+   backend/services/harness_assert.py
+   Job 收尾：结构门禁 / 至少一次检索 / 无越权 / 轮次 / 草稿非空
+   写入 done.harness；高严重度 → needs_review 或强制 HITL
+
+5) Dreaming 离线反思
+   backend/services/dreaming.py
+   POST /api/knowledge/memory/dream
+   拉近期记忆 → 压缩洞察 → memory_type=dream 写回 Milvus
+
+6) Worker 权限白名单
+   backend/services/graphs/tool_policy.py
+   researcher / writer / critic 各不相同；越权记 degradation.policy_violations
+
+7) 轻量 A2A
+   backend/services/graphs/a2a.py
+   信封：id/trace_id/from/to/type/payload/ts
+   WS 事件 type=a2a；agent_dialogue 由信封投影
+
+8) CoT
+   Worker 终回合 JSON：reasoning + result
+   解析失败整段进 result 并 cot_degraded；WS agent_message 带 reasoning
+
+
+二、简历可贴
+------------
+V3：Supervisor-Worker 分层编排 + Worker 工具白名单；图内 HITL 与 Harness 断言门禁联动；
+轻量 A2A 信封与 CoT 结构化输出；MCP Server/Client 双角色；Milvus 记忆支持 Dreaming 离线反思巩固。
+
+
+三、发言稿（约 2 分钟）
+----------------------
+面试官您好。V3 我是在 V2 多 Agent 和 HITL 上做的薄升级，不是另起一套框架。
+
+编排上把 Supervisor 和 Worker 角色钉死：Supervisor 只路由和下任务 brief，Worker
+只干活、回 A2A 信封，并有 turn_budget 防止互相踢皮球。工具侧做了按角色白名单，
+比如 Writer 不能跑结构门禁，越权会记进 degradation，最后进 Harness 断言。
+
+通信上用轻量 A2A 信封，from/to/type/payload，前端也能看到 CoT 的 reasoning。
+交付收尾跑 Harness：结构、是否检索过、有没有越权，失败会标 needs_review，
+必要时强制再进人审，和原来的 interrupt HITL 是打通的。
+
+MCP 我们既做 Server 暴露检索记忆，也做 Client 去调外部 Utility。Dreaming 则是
+离线巩固：热路径照常写记忆，冷路径一键压缩成 dream 类型，不拖慢主生成。
+
+谢谢。
+
+
+四、快速自检
+------------
+cd backend
+python -m pytest tests/test_v3_capabilities.py tests/test_mcp_client.py -q
+python -m services.mcp_client call get_utc_time
+# Dreaming（需登录）：POST /api/knowledge/memory/dream

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "hello_py",
+    "requirement": "只创建一个 hello.py，打印 Hello DeepSeek，不要其他业务文件",
+    "max_tasks": 1,
+    "checks": [
+      {"type": "file_exists", "path": "hello.py"},
+      {"type": "file_contains", "path": "hello.py", "text": "Hello DeepSeek"},
+      {"type": "run_python", "path": "hello.py", "expect_contains": "Hello DeepSeek"}
+    ]
+  },
+  {
+    "id": "readme_md",
+    "requirement": "只创建一个 README.md，第一行写 # Coding Harness Demo",
+    "max_tasks": 1,
+    "checks": [
+      {"type": "file_exists", "path": "README.md"},
+      {"type": "file_contains", "path": "README.md", "text": "# Coding Harness Demo"}
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "experiment_id": "recovery_current",
+  "suite": "recovery",
+  "dataset": "eval/datasets/recovery_v1.json",
+  "split": "test",
+  "groups": [
+    {
+      "name": "recovery_off",
+      "mode": "recovery_off"
+    },
+    {
+      "name": "recovery_on",
+      "mode": "recovery_on"
+    }
+  ],
+  "timeout_seconds": 900,
+  "changed_fields": [
+    "recovery_budget"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "async-docs-v1",
+  "tests": [
+    {
+      "id": "create",
+      "name": "create",
+      "method": "POST",
+      "path": "/jobs",
+      "body": {
+        "prompt": "alpha"
+      },
+      "expected_status": 201,
+      "category": "chain",
+      "extract": {
+        "job_id": "job_id"
+      }
+    },
+    {
+      "id": "read_job",
+      "name": "read job",
+      "method": "GET",
+      "path": "/jobs/{{job_id}}",
+      "depends_on": [
+        "create"
+      ],
+      "expected_status": 200,
+      "category": "chain",
+      "poll": {
+        "interval_ms": 200,
+        "timeout_ms": 1500,
+        "until": {
+          "path": "status",
+          "operator": "equals",
+          "expected": "completed"
+        }
+      },
+      "assertions": [
+        {
+          "path": "result",
+          "operator": "equals",
+          "expected": "alpha"
+        }
+      ]
+    }
+  ]
+}

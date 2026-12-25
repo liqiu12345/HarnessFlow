@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "contrast": true,
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "experiment_id": "review_semgrep",
+  "suite": "review",
+  "dataset": "eval/datasets/review_v1.json",
+  "split": "test",
+  "groups": [
+    {"name": "before", "mode": "ast_current"},
+    {"name": "current", "mode": "semgrep_current"}
+  ],
+  "timeout_seconds": 180,
+  "changed_fields": ["code_review.semgrep", "code_review.disabled_ast_rules"]
+}

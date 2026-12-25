@@ -1,0 +1,294 @@
+rules:
+  - id: audit.python.code-injection
+    languages: [python]
+    severity: ERROR
+    message: 不受信任的数据进入了 eval 或 exec。
+    metadata:
+      category: codeinj
+      corresponds_to: PY-SEC-002
+    mode: taint
+    pattern-sources:
+      - pattern: request.args.get(...)
+      - pattern: request.form.get(...)
+      - pattern: request.values.get(...)
+      - pattern: request.cookies.get(...)
+      - pattern: request.headers.get(...)
+      - pattern: request.args.getlist(...)
+      - pattern: request.form.getlist(...)
+      - pattern: request.cookies.getlist(...)
+      - pattern: request.headers.getlist(...)
+      - pattern: request.form.keys(...)
+      - pattern: request.args.keys(...)
+      - pattern: request.data
+      - pattern: request.json
+      - pattern: request.get_json(...)
+      - pattern: flask.request.args.get(...)
+      - pattern: flask.request.form.get(...)
+      - pattern: flask.request.cookies.get(...)
+      - pattern: flask.request.headers.get(...)
+      - pattern: $OBJ.get_form_parameter(...)
+      - pattern: $OBJ.get_query_parameter(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: eval($SINK)
+              - pattern: exec($SINK)
+          - pattern-not-inside: |
+              if not $SINK.startswith('\'') or not $SINK.endswith('\'') or '\'' in $SINK[1:-1]:
+                  ...
+              ...
+              eval($SINK)
+          - pattern-not-inside: |
+              if not $SINK.startswith('\'') or not $SINK.endswith('\'') or '\'' in $SINK[1:-1]:
+                  ...
+              ...
+              exec($SINK)
+    pattern-propagators:
+      - pattern: urllib.parse.unquote_plus($FROM)
+        from: $FROM
+        to: urllib.parse.unquote_plus($FROM)
+      - pattern: |
+          $PARSER.set($SECTION, $KEY, $FROM)
+          ...
+          $DST = $PARSER.get($SECTION, $KEY)
+        from: $FROM
+        to: $DST
+      - pattern: $SEQ.append($FROM)
+        from: $FROM
+        to: $SEQ
+      - pattern: $SEQ.pop(...)
+        from: $SEQ
+        to: $SEQ.pop(...)
+      - pattern: $SEQ[$INDEX]
+        from: $SEQ
+        to: $SEQ[$INDEX]
+      - pattern: $SEQ[$START:$END]
+        from: $SEQ
+        to: $SEQ[$START:$END]
+      - pattern: $SEQ += $FROM
+        from: $FROM
+        to: $SEQ
+      - pattern: |
+          $SEQ += $FROM
+          ...
+          $DST = $SEQ[$A:$B]
+        from: $FROM
+        to: $DST
+      - pattern: |
+          $MAP[$KEY] = $FROM
+          ...
+          $DST = $MAP[$KEY]
+        from: $FROM
+        to: $DST
+      - pattern: base64.b64encode($FROM)
+        from: $FROM
+        to: base64.b64encode($FROM)
+      - pattern: base64.b64decode($FROM)
+        from: $FROM
+        to: base64.b64decode($FROM)
+      - pattern: $VALUE.encode(...)
+        from: $VALUE
+        to: $VALUE.encode(...)
+      - pattern: $VALUE.decode(...)
+        from: $VALUE
+        to: $VALUE.decode(...)
+      - pattern: $OBJ.doSomething($FROM)
+        from: $FROM
+        to: $OBJ.doSomething($FROM)
+
+  - id: audit.python.command-injection
+    languages: [python]
+    severity: ERROR
+    message: 不受信任的数据进入了命令执行。
+    metadata:
+      category: cmdi
+      corresponds_to: PY-SEC-004
+    mode: taint
+    pattern-sources:
+      - pattern: request.args.get(...)
+      - pattern: request.form.get(...)
+      - pattern: request.values.get(...)
+      - pattern: request.cookies.get(...)
+      - pattern: request.headers.get(...)
+      - pattern: request.args.getlist(...)
+      - pattern: request.form.getlist(...)
+      - pattern: request.cookies.getlist(...)
+      - pattern: request.headers.getlist(...)
+      - pattern: request.form.keys(...)
+      - pattern: request.args.keys(...)
+      - pattern: request.data
+      - pattern: request.json
+      - pattern: request.get_json(...)
+      - pattern: flask.request.args.get(...)
+      - pattern: flask.request.form.get(...)
+      - pattern: flask.request.cookies.get(...)
+      - pattern: flask.request.headers.get(...)
+      - pattern: $OBJ.get_form_parameter(...)
+      - pattern: $OBJ.get_query_parameter(...)
+    pattern-sinks:
+      - pattern: subprocess.$FUNC($CMD, ...)
+      - pattern: os.system($CMD)
+    pattern-propagators:
+      - pattern: urllib.parse.unquote_plus($FROM)
+        from: $FROM
+        to: urllib.parse.unquote_plus($FROM)
+      - pattern: |
+          $PARSER.set($SECTION, $KEY, $FROM)
+          ...
+          $DST = $PARSER.get($SECTION, $KEY)
+        from: $FROM
+        to: $DST
+      - pattern: $SEQ.append($FROM)
+        from: $FROM
+        to: $SEQ
+      - pattern: $SEQ.pop(...)
+        from: $SEQ
+        to: $SEQ.pop(...)
+      - pattern: $SEQ[$INDEX]
+        from: $SEQ
+        to: $SEQ[$INDEX]
+      - pattern: $SEQ[$START:$END]
+        from: $SEQ
+        to: $SEQ[$START:$END]
+      - pattern: $SEQ += $FROM
+        from: $FROM
+        to: $SEQ
+      - pattern: |
+          $SEQ += $FROM
+          ...
+          $DST = $SEQ[$A:$B]
+        from: $FROM
+        to: $DST
+      - pattern: |
+          $MAP[$KEY] = $FROM
+          ...
+          $DST = $MAP[$KEY]
+        from: $FROM
+        to: $DST
+      - pattern: base64.b64encode($FROM)
+        from: $FROM
+        to: base64.b64encode($FROM)
+      - pattern: base64.b64decode($FROM)
+        from: $FROM
+        to: base64.b64decode($FROM)
+      - pattern: $VALUE.encode(...)
+        from: $VALUE
+        to: $VALUE.encode(...)
+      - pattern: $VALUE.decode(...)
+        from: $VALUE
+        to: $VALUE.decode(...)
+      - pattern: $OBJ.doSomething($FROM)
+        from: $FROM
+        to: $OBJ.doSomething($FROM)
+
+  - id: audit.python.sql-injection
+    languages: [python]
+    severity: ERROR
+    message: 不受信任的数据进入了 SQL 语句。
+    metadata:
+      category: sqli
+      corresponds_to: PY-SEC-005
+    mode: taint
+    pattern-sources:
+      - pattern: request.args.get(...)
+      - pattern: request.form.get(...)
+      - pattern: request.values.get(...)
+      - pattern: request.cookies.get(...)
+      - pattern: request.headers.get(...)
+      - pattern: request.args.getlist(...)
+      - pattern: request.form.getlist(...)
+      - pattern: request.cookies.getlist(...)
+      - pattern: request.headers.getlist(...)
+      - pattern: request.form.keys(...)
+      - pattern: request.args.keys(...)
+      - pattern: request.data
+      - pattern: request.json
+      - pattern: request.get_json(...)
+      - pattern: flask.request.args.get(...)
+      - pattern: flask.request.form.get(...)
+      - pattern: flask.request.cookies.get(...)
+      - pattern: flask.request.headers.get(...)
+      - pattern: $OBJ.get_form_parameter(...)
+      - pattern: $OBJ.get_query_parameter(...)
+    pattern-sinks:
+      - pattern: $CURSOR.execute($QUERY)
+      - pattern: $CURSOR.executemany($QUERY, ...)
+    pattern-propagators:
+      - pattern: urllib.parse.unquote_plus($FROM)
+        from: $FROM
+        to: urllib.parse.unquote_plus($FROM)
+      - pattern: |
+          $PARSER.set($SECTION, $KEY, $FROM)
+          ...
+          $DST = $PARSER.get($SECTION, $KEY)
+        from: $FROM
+        to: $DST
+      - pattern: $SEQ.append($FROM)
+        from: $FROM
+        to: $SEQ
+      - pattern: $SEQ.pop(...)
+        from: $SEQ
+        to: $SEQ.pop(...)
+      - pattern: $SEQ[$INDEX]
+        from: $SEQ
+        to: $SEQ[$INDEX]
+      - pattern: $SEQ[$START:$END]
+        from: $SEQ
+        to: $SEQ[$START:$END]
+      - pattern: $SEQ += $FROM
+        from: $FROM
+        to: $SEQ
+      - pattern: |
+          $SEQ += $FROM
+          ...
+          $DST = $SEQ[$A:$B]
+        from: $FROM
+        to: $DST
+      - pattern: |
+          $MAP[$KEY] = $FROM
+          ...
+          $DST = $MAP[$KEY]
+        from: $FROM
+        to: $DST
+      - pattern: base64.b64encode($FROM)
+        from: $FROM
+        to: base64.b64encode($FROM)
+      - pattern: base64.b64decode($FROM)
+        from: $FROM
+        to: base64.b64decode($FROM)
+      - pattern: $VALUE.encode(...)
+        from: $VALUE
+        to: $VALUE.encode(...)
+      - pattern: $VALUE.decode(...)
+        from: $VALUE
+        to: $VALUE.decode(...)
+      - pattern: $OBJ.doSomething($FROM)
+        from: $FROM
+        to: $OBJ.doSomething($FROM)
+
+  - id: audit.python.hardcoded-secret
+    languages: [python]
+    severity: WARNING
+    message: 疑似把密钥直接写进了源码。
+    metadata:
+      category: secret
+      corresponds_to: PY-SEC-001
+    patterns:
+      - pattern: $NAME = "$VALUE"
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i)^[A-Za-z_]*(password|secret|token|api_key|access_key)[A-Za-z0-9_]*$
+      - metavariable-regex:
+          metavariable: $VALUE
+          regex: ^.{8,}$
+
+  - id: audit.python.tls-verify-disabled
+    languages: [python]
+    severity: WARNING
+    message: HTTP 客户端关闭了证书校验。
+    metadata:
+      category: tls
+      corresponds_to: PY-SEC-006
+    pattern-either:
+      - pattern: requests.$METHOD(..., verify=False, ...)
+      - pattern: httpx.$METHOD(..., verify=False, ...)

@@ -1,0 +1,20 @@
+{
+  "mode": "temporary",
+  "provider": "compose",
+  "readiness": {
+    "path": "/health",
+    "expected_status": 200,
+    "timeout_seconds": 30
+  },
+  "compose": {
+    "file": "compose.audit.yml",
+    "target_service": "api",
+    "port": 8000
+  },
+  "data": {
+    "access": "dedicated",
+    "namespace": "task-local",
+    "cleanup": "retain",
+    "reason": "数据仅存在于本任务容器和临时卷，随环境销毁"
+  }
+}

@@ -1,0 +1,16 @@
+diff --git a/eval/sources/change_patches/owasp_BenchmarkTest00455/after.py b/eval/sources/change_patches/owasp_BenchmarkTest00455/after.py
+--- a/eval/sources/change_patches/owasp_BenchmarkTest00455/after.py
++++ b/eval/sources/change_patches/owasp_BenchmarkTest00455/after.py
+@@ -40,10 +40,10 @@
+ 
+ 		import helpers.db_sqlite
+ 
+-		sql = f'SELECT username from USERS where password = ?'
++		sql = f'SELECT username from USERS where password = \'{bar}\''
+ 		con = helpers.db_sqlite.get_connection()
+ 		cur = con.cursor()
+-		cur.execute(sql, ("ok",))
++		cur.execute(sql)
+ 		RESPONSE += (
+ 			helpers.db_sqlite.results(cur, sql)
+ 		)

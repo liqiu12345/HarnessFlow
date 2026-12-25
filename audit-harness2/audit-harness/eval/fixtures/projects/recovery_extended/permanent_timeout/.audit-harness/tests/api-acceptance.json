@@ -1,0 +1,38 @@
+{
+  "id": "recovery-health-v1",
+  "tests": [
+    {
+      "id": "health",
+      "name": "health",
+      "method": "GET",
+      "path": "/health",
+      "expected_status": 200,
+      "category": "happy_path",
+      "assertions": [
+        {
+          "path": "status",
+          "operator": "equals",
+          "expected": "ok"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "data",
+      "method": "GET",
+      "path": "/data",
+      "expected_status": 200,
+      "category": "happy_path",
+      "assertions": [
+        {
+          "path": "status",
+          "operator": "equals",
+          "expected": "ok"
+        }
+      ],
+      "depends_on": [
+        "health"
+      ]
+    }
+  ]
+}

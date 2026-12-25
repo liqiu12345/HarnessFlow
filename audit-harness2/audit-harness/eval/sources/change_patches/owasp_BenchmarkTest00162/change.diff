@@ -1,0 +1,12 @@
+diff --git a/eval/sources/change_patches/owasp_BenchmarkTest00162/after.py b/eval/sources/change_patches/owasp_BenchmarkTest00162/after.py
+--- a/eval/sources/change_patches/owasp_BenchmarkTest00162/after.py
++++ b/eval/sources/change_patches/owasp_BenchmarkTest00162/after.py
+@@ -52,7 +52,7 @@
+ 			return RESPONSE
+ 
+ 		try:
+-			exec(param)
++			exec(bar)
+ 		except:
+ 			RESPONSE += (
+ 				f'Error executing statement \'{escape_for_html(bar)}\''

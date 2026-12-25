@@ -1,0 +1,35 @@
+# =============================================================================
+# Skill 绑定表：把「生成产物类型 artifact」映射到 skills/ 下的知识包
+# 由 backend/services/skill_loader.py 读取；改这里即可换规范，无需改业务代码
+# =============================================================================
+
+bindings:
+  # 首次生成 PRD（结构化摘要 → Markdown PRD）
+  prd:
+    skills:
+      - prd-generator
+
+  # 按评审意见优化已有 PRD（复用同一套规范）
+  optimize-prd:
+    skills:
+      - prd-generator
+
+  # 在 PRD 基线确认后生成 API 文档
+  api-docs:
+    skills:
+      - api-docs-generator
+
+  # 优化已有 API 文档
+  optimize-api-docs:
+    skills:
+      - api-docs-generator
+
+  # 生成面向 Claude Code / Cursor 的提示词套件
+  prompts:
+    skills:
+      - prompts-generator
+
+  # 优化已有 Prompts
+  optimize-prompts:
+    skills:
+      - prompts-generator

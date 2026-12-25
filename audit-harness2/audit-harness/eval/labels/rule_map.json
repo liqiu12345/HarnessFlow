@@ -1,0 +1,26 @@
+{
+  "codeinj": [
+    "PY-SEC-002"
+  ],
+  "cmdi": [
+    "PY-SEC-004"
+  ],
+  "sqli": [
+    "PY-SEC-005"
+  ],
+  "hardcoded_secret": [
+    "PY-SEC-001"
+  ],
+  "missing_timeout": [
+    "PY-REL-001"
+  ],
+  "swallowed_exception": [
+    "PY-REL-002"
+  ],
+  "tls_verify_disabled": [
+    "PY-SEC-006"
+  ],
+  "long_function": [
+    "PY-MAINT-001"
+  ]
+}

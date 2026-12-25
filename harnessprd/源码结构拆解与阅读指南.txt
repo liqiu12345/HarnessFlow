@@ -1,0 +1,663 @@
+================================================================================
+HarnessPRD 源码结构拆解与快速吃透指南
+================================================================================
+生成目的：按「业务主链路」顺序说明有意义的代码文件、彼此逻辑关系，以及各自作用。
+主路径提醒：演示与主开发走 V2（/v2，需登录）。不要倒退到「生成绑单次 HTTP、无 Job 实体」。
+
+产品一句话：
+  结构化表单 + 澄清对话 → 需求摘要（事实源）→ 后台 Job 多 Agent 生成 PRD
+  → 人审 / 基线确认 → API Docs / Prompts → 导出 ZIP。
+
+技术栈：
+  后端 FastAPI + LangGraph/LangChain + SQLite（可选 Redis / Milvus / LangSmith）
+  前端 React + TypeScript + Vite
+  协议 REST（短请求）+ WebSocket（进度 / HITL / 取消）
+
+================================================================================
+〇、先建立心智模型（读代码前先记这张图）
+================================================================================
+
+【用户旅程】
+  登录 → 填结构化表单 → 澄清对话（sync-summary 回填摘要）
+       → 可选上传知识库 → 创建 GenerationJob 生成 PRD（WS 看进度）
+       → HITL 人审 → 确认需求基线 → 派生 API Docs / Prompts → 导出 delivery ZIP
+
+【后端分层（从上到下）】
+  browser
+    → frontend AppV2 / hooks / services
+      → backend/api/*（HTTP / WS 契约）
+        → services/*（业务：session / job / conversation / document / rag / graphs）
+          → db/database.py（SQLite 权威真相）
+          → 外部：LLM / Redis快照(可降级) / Milvus(可降级) / MCP stdio
+
+【两条并行流，不要混】
+  A. 澄清对话：绑在 HTTP SSE 上（短轮次），不做后台任务状态机
+  B. 文档生成：GenerationJob + WebSocket（可刷新重连；取消 ≠ 断线）
+
+【PRD 协作图主环（V3 核心，务必背下来）】
+  START → supervisor → (researcher | writer | critic)
+                    ↘ tools → 回对应 Worker
+  supervisor FINISH → human_gate(interrupt)
+                    → approve/cancel → END
+                    → revise → writer → END（最多一轮修订）
+
+【关键不变量】
+  1. 结构化摘要 requirementsSummary 才是生成事实源；聊天只是补充上下文
+  2. Supervisor 只路由，不写长文、不调工具；Worker 不抢路由
+  3. 工具白名单双闸（bind 前裁剪 + 执行前再过滤）
+  4. Redis / Milvus / HITL 挂了可降级，不挡主流程；SQLite 仍是权威
+  5. 同 session 同组产物已有 running Job → 409，前端应重连而非再建
+
+================================================================================
+一、目录总览（哪些值得读，哪些可后读）
+================================================================================
+
+harnessprd/
+├── README.md                    # 产品说明与启动
+├── 源码阅读顺序.md               # 按天读码路线（与本文互补）
+├── config/skills.yaml           # artifact → skill 绑定表
+├── skills/                      # PRD / API Docs / Prompts 规范包
+├── evals/                       # 冻结评测案例与 rubric
+├── backend/
+│   ├── main.py                  # FastAPI 入口
+│   ├── mcp_server.py            # 本系统对外 MCP Server
+│   ├── mcp_ext/utility_server.py# Client 默认对接的「外部」Utility MCP
+│   ├── core/                    # 配置、请求上下文、模板
+│   ├── middleware/              # request_id / flow_run_token
+│   ├── db/database.py           # 表结构
+│   ├── api/                     # 路由层
+│   ├── services/                # 业务核心（最厚）
+│   │   ├── graphs/              # V3 多 Agent 图
+│   │   ├── rag/                 # 检索与记忆
+│   │   ├── job_*.py             # Job 生命期
+│   │   └── ...
+│   ├── evaluation/              # LangSmith / 覆盖率 Judge
+│   └── tests/
+└── frontend/src/
+    ├── main.tsx / AppV2.tsx     # 前端主入口
+    ├── hooks/useGenerationJob.ts
+    ├── services/ / utils/ / components/v2/
+
+可稍后读（非运行时主链）：
+  - 根目录 _generate_interview_answers*.py、_draw_arch*.py、_gen_radial*.py
+  - backend/_tmp_*.py（临时验证脚本）
+  - frontend App.tsx（V1 对照壳）
+  - evals/cases/** 的 JSON（读评测时再打开）
+
+================================================================================
+二、按阅读顺序：入口与骨架（Day 1）
+================================================================================
+
+---------- 1. backend/main.py ----------
+作用：FastAPI 应用入口。
+做什么：
+  - 创建 app，调用 init_db() 建表
+  - 启动时尝试 index_skills()（失败只打 warning，不挡启动）
+  - 挂中间件：RequestIdMiddleware、FlowRunTokenMiddleware、CORS
+  - include_router：auth / conversation / jobs / config / session / documents /
+                    ws / knowledge / mcp
+  - 提供 / 与 /health
+关系：所有 API 从这里挂载；业务逻辑不在本文件，只做「接线板」。
+
+---------- 2. backend/core/config.py ----------
+作用：全局 Settings 单例（pydantic-settings + .env）。
+关键配置块：
+  - LLM 凭证与默认 provider/model（兼容 DeepSeek 别名）
+  - JWT / 种子账号
+  - max_inflight_jobs（飞行任务 Semaphore）
+  - Redis / Milvus / HITL / LangGraph checkpointer
+  - llm_provider_mode=real|mock（无 Key 可演示全链）
+  - MCP Client stdio 命令
+关系：业务一律 `from core.config import settings`，不要自己读 os.environ。
+策略：外部依赖默认开；连不上自动降级，写入 run_summary.degradation。
+
+---------- 3. backend/core/settings_tree.py ----------
+作用：把运行时「开没开、降没降」整理成树，供 GET /api/config/runtime。
+关系：运维/演示时一眼看 Redis/Milvus/HITL/MCP 状态。
+
+---------- 4. backend/middleware/request_id.py ----------
+作用：注入/回传 X-Request-ID，贯通日志与错误事件。
+关系：配合 core/request_context.py 的 contextvars。
+
+---------- 5. backend/middleware/flow_run_token.py ----------
+作用：可选校验 X-Flow-Run-Token（与 CodingFlow 等编排系统对齐）。
+关系：flow_require_run_token=false 时基本透明。
+
+---------- 6. backend/db/database.py ----------
+作用：SQLite 连接与建表（backend/data/sessions.db）。
+核心表：
+  users                 — JWT 多用户
+  project_sessions      — 方案元数据 + session_data JSON 镜像
+  generation_jobs       — 异步任务 status/phase/draft/cancel
+  documents             — session×doc_type 文档槽位
+  document_versions     — 版本链 + metadata（含 run_summary）
+  knowledge_uploads / knowledge_chunks — 用户知识库
+关系：启动 init_db；并把上次进程残留 running Job 标 failed。
+真相原则：SQLite 权威；Redis 只是快照加速层。
+
+---------- 7. backend/api/schemas.py ----------
+作用：请求/响应 Pydantic 契约（CreateJobRequest、会话字段等）。
+读法：先扫字段名，建立前后端共享词汇表。
+
+---------- 8. frontend/src/main.tsx ----------
+作用：React 挂载与路由。
+路由：
+  /              → App（V1 对照）
+  /v2/login|register → AuthPages
+  /v2、/v2/:id、/v2/list → AuthGate 包着 AppV2 / SessionList
+关系：真正业务状态机在 AppV2.tsx。
+
+---------- 9. config/skills.yaml ----------
+作用：artifact → skills 包绑定（prd / api-docs / prompts / optimize-*）。
+关系：skill_loader.py 读取；改绑定不必改生成业务代码。
+
+检查点：能画出「浏览器 → React → /api/* → service → SQLite/LLM」。
+
+================================================================================
+三、鉴权与会话（主链路前置）
+================================================================================
+
+---------- 10. backend/api/auth.py + services/auth_service.py ----------
+作用：注册/登录发 JWT；密码哈希；种子 admin/member。
+关系：几乎所有写接口依赖 api/deps.get_current_user。
+
+---------- 11. backend/api/deps.py ----------
+作用：
+  get_current_user — Bearer JWT → user dict
+  assert_session_owner — 按 user_id 强隔离（找不到就 404，防枚举）
+关系：jobs / session / documents / knowledge 创建与读写前都过这道闸。
+
+---------- 12. backend/api/session.py + services/session_service.py ----------
+作用：
+  - 方案 CRUD；防抖保存的 session_data 镜像
+  - Job 进行中/完成/失败时同步 activeJob、prdContent 等
+  - export-delivery 触发 ZIP 导出
+关系：前端 sessionService.ts 防抖 save；JobRunner 完成时 sync_session_on_job_*。
+session_data 是「前端状态的服务端镜像」，刷新可恢复 viewState / 摘要 / 正文。
+
+---------- 13. backend/services/delivery_guards.py ----------
+作用：创建 Job 前的业务规则：
+  - prd：必须有 requirements_summary
+  - api-docs / prompts：必须 prdBaselineConfirmed 且 prdContent 非空
+关系：api/jobs.create 里最先调用；前端 deliveryStage.ts 做同构按钮门禁。
+
+---------- 14. backend/services/requirements_readiness.py ----------
+作用：评估需求摘要「够不够生成」（字段完整度等），给前端 ReadinessPanel。
+关系：不替代 delivery_guards，偏提示性。
+
+================================================================================
+四、主业务链路：Generation Job（最重要的一条河）
+================================================================================
+
+调用链（请按这个顺序跟断点）：
+
+  前端 useGenerationJob
+    → POST /api/jobs（api/jobs.py）
+      → delivery_guards.assert_can_create_job
+      → job_service.create_job（落库，冲突则 409）
+      → job_runner.schedule_job（asyncio 后台）
+        → 对 prd：graphs/runner.run_artifact_graph
+             → prd_graph（Supervisor-Worker + HITL）
+        → 对 api-docs/prompts：DocumentService 或图桥接里的旧编排
+      → 事件经 ports.job_events → job_bus → WS（api/ws.py）
+    → 前端 jobWs.ts 收 phase / text_delta / agent_message / hitl_request / done
+    → 完成：document_version_service.sync_from_job + session 镜像回写
+
+---------- 15. backend/api/jobs.py ----------
+作用：创建 Job、查询、取消；SSE /stream 短暂兼容（V2 主路径是 WS）。
+要点：
+  - 创建前 assert_session_owner + assert_can_create_job
+  - JobConflictError → 409 + 已有 job_id（便于重连）
+关系：真正执行在 job_runner；本文件只调度。
+
+---------- 16. backend/api/ws.py ----------
+作用：Job WebSocket：推进度、收人审决策、支持取消信号。
+关系：订阅 job_bus；HITL 决策交给 ports.human_gate.submit_decision。
+
+---------- 17. backend/services/job_service.py ----------
+作用：Job 落库、状态更新、草稿节流写入、cancel_requested 标记、冲突检测。
+关系：JobRunner 读写的薄持久层；取消只打标记，由 runner 协作点检查。
+
+---------- 18. backend/services/ports.py + job_bus.py ----------
+作用：编排与传输解耦。
+  JobEventPort  — publish / subscribe（默认 InProcess + job_bus 队列）
+  HumanGatePort — request_decision / submit_decision（Future，超时可 approve）
+关系：Graph / JobRunner 禁止直接 import websocket；测试可 Fake 端口。
+
+---------- 19. backend/services/job_runner.py ----------
+作用：后台执行器（飞行 Semaphore、阶段推进、草稿落库、run_summary）。
+关键流程：
+  schedule_job → _run_job / run_prd_job
+  - 飞行上限 max_inflight_jobs：超限排队，不丢任务
+  - 断线不释放；取消才释放（取消 ≠ 断线）
+  - PRD：async for event in run_artifact_graph(...)
+  - 映射 phase、节流 persist draft、done 时 sync 文档版本 + session
+关系：上接 api/jobs，下接 graphs/runner 或 DocumentService。
+
+---------- 20. backend/services/graphs/runner.py ----------
+作用：桥接层——协作图 ↔ Job/WS/人审。
+职责边界：
+  job_runner   = 任务生命期、Semaphore、落库、取消
+  runner.py    = 推 WS 事件、人审桥接、Harness 收尾；非 PRD 可走 DocumentService
+  prd_graph.py = 纯图逻辑（不关心套接字）
+关键能力：
+  - 把 agent_dialogue / tool_trace / a2a_inbox 增量推成 WS 事件
+  - interrupt 时等人审；resume 后继续
+  - 可选 Redis 快照（挂了跳过）
+
+检查点：能口述 POST /api/jobs → 后台跑 → WS 进度 → document_versions；取消 ≠ 断线。
+
+================================================================================
+五、V3 Agent 框架（核心中的核心）
+================================================================================
+
+---------- 21. backend/services/graphs/state.py ----------
+作用：GraphState TypedDict（共享状态）。
+关键字段：
+  messages（add_messages 归约）
+  requirements_summary / conversation_context / draft / review
+  next_speaker / turn / turn_budget / worker_role
+  a2a_inbox / agent_dialogue / tool_trace
+  hitl_decision / skip_hitl / harness / force_hitl_review / degradation
+关系：所有节点只返回局部更新；messages 追加合并。
+
+---------- 22. backend/services/graphs/prd_graph.py ----------
+作用：真·LangGraph StateGraph 多 Agent 协作（V3 心脏）。
+节点：
+  supervisor_node  — 只输出 next + brief；规则兜底保证 研→写→评；预算耗尽 FINISH
+  researcher_node  — 检索/记忆/有限 MCP；终回合 CoT JSON report
+  writer_node      — 写/修订完整 PRD Markdown；人审 revise 或 Critic 未过带反馈
+  critic_node      — 结构门禁 + 审查 JSON；critique 信封
+  tools（ToolNode）— 执行 tool_calls 后回 Worker
+  human_gate_node  — 图内 interrupt；approve/revise/cancel；timeout→approve
+路由：
+  _route_after_supervisor → Worker 或 human_gate
+  _route_after_agent → 有 tool_calls 则 tools，否则回 supervisor（revise 收束可 END）
+安全：
+  _strip_unauthorized_tool_calls — 白名单第二道闸
+  _sanitize_messages_for_llm — 防 DeepSeek/OpenAI「孤儿 ToolMessage」400
+关系：由 runner.run_prd_collaboration / resume 驱动；checkpointer 默认 SQLite。
+
+---------- 23. backend/services/graphs/a2a.py ----------
+作用：轻量 Agent-to-Agent 信封（不是中间件，是图状态里的 JSON）。
+类型：assign / report / critique / hitl_ask / hitl_answer / route / cot
+关系：信封投影成 agent_dialogue → WS 展示协作过程。
+边界：A2A = Agent↔Agent；MCP = Agent↔外部工具。
+
+---------- 24. backend/services/graphs/tool_policy.py ----------
+作用：按角色工具白名单。
+  researcher：search_knowledge / memory / 部分 mcp_*
+  writer：检索类 + mcp_slugify_text（不能 save_memory / 跑门禁）
+  critic：run_structure_gate + search_knowledge
+  supervisor / human_gate：无工具
+双闸：filter_tools_for_role（bind 前）+ filter_tool_calls（执行前）。
+
+---------- 25. backend/services/graphs/lc_tools.py ----------
+作用：真实 StructuredTool 实现 + MCP 包装 + 写入 tool_trace。
+关系：prd_graph 的 build_agent_tools()；工具内部调 rag / memory / quality_gate / mcp_client。
+
+---------- 26. backend/services/graphs/tools.py（若存在旧工具定义） ----------
+作用：可能含早期工具辅助；以 lc_tools + tool_policy 为准。
+
+---------- 27. backend/services/harness_assert.py ----------
+作用：Job 收尾确定性断言（不是再叫一次 LLM）。
+检查例：结构 quality_gate、至少检索过、无高危越权、草稿非空等。
+  high 失败 → force_hitl / needs_review
+  medium 失败 → 记明细不挡主结论
+关系：与 evaluation/judge.py（语义覆盖率）分工不同。
+
+---------- 28. backend/services/dreaming.py ----------
+作用：离线记忆巩固（memory_type=dream），POST /api/knowledge/memory/dream。
+关系：把零散 agent memory 巩固成更高层记忆；非主生成阻塞路径。
+
+---------- 29. backend/services/quality_gate.py ----------
+作用：不调 LLM 的结构门禁（章节/表格等契约）。
+关系：Critic 工具、Harness、导出 quality-report、版本 metadata 都会用。
+
+检查点：分清 MCP vs A2A、CoT vs Dreaming、白名单 vs HITL vs Harness。
+
+================================================================================
+六、澄清对话（与 Job 并列的另一条流）
+================================================================================
+
+---------- 30. backend/api/conversation.py ----------
+作用：
+  - 澄清 SSE：start-stream / continue-stream
+  - sync-summary-from-conversation（对话回填结构化摘要）
+  - 旧路径：同步流式 generate-prd / api-docs（V2 主路径已迁 Job）
+关系：SSE 包装统一错误、TOKEN_BUDGET、run_summary、[DONE]。
+
+---------- 31. backend/services/conversation_service.py ----------
+作用：系统提示、表单注入、流式多轮澄清。
+关系：前端 ClarificationStage + conversationApi（api.ts）。
+
+---------- 32. backend/services/clarification_response.py ----------
+作用：解析澄清协议（元数据块、状态标记等）。
+关系：前端 utils/clarificationResponse.ts 有同构解析。
+
+---------- 33. backend/services/prompts.py ----------
+作用：系统提示与生成模板常量（PRD/API/Prompts/澄清）。
+关系：DocumentService / ConversationService 引用。
+
+检查点：澄清 SSE ≠ Job WS；sync-summary 产出的摘要才是事实源。
+
+================================================================================
+七、文档、Skills、版本、导出
+================================================================================
+
+---------- 34. backend/services/skill_loader.py ----------
+作用：扫描 skills/，按 config/skills.yaml 拼 SkillBundle 注入 Prompt。
+关系：JobRunner / DocumentService 生成前 load_skill_bundle(artifact)。
+
+---------- 35. skills/* ----------
+  prd-generator/      — PRD 规范、模板、字段 schema、示例
+  api-docs-generator/ — 接口文档规范与团队 API 指南
+  prompts-generator/  — 工程提示词模板
+关系：改规范优先改这里，而不是硬编码进 Python。
+
+---------- 36. backend/services/document_service.py ----------
+作用：PRD/API/Prompts 的 Writer→Review→Rewrite 编排（旧/下游路径仍多用）。
+关系：
+  - PRD 主路径已迁 graphs；api-docs/prompts 与 optimize 仍常走本服务
+  - 内部用 prd_writer_agent / *_review_agent
+
+---------- 37. backend/services/prd_writer_agent.py / prd_review_agent.py
+          api_docs_review_agent.py / prompts_review_agent.py ----------
+作用：单 Agent 写/审封装（偏 DocumentService 流水线）。
+关系：与图内 writer/critic 角色类似，但是「服务内编排」而非 StateGraph。
+
+---------- 38. backend/services/document_version_service.py ----------
+作用：版本链、restore、metadata（review / quality_gate / run_summary）。
+关系：Job 完成 sync_from_job；前端 useDocumentVersions + DocumentVersionPanel。
+
+---------- 39. backend/api/documents.py ----------
+作用：文档版本 HTTP API（列表、当前版、恢复等）。
+
+---------- 40. backend/services/delivery_export_service.py ----------
+作用：导出 delivery ZIP（含 quality-report.md 等）。
+关系：session 导出接口调用。
+
+---------- 41. backend/services/quality_report.py ----------
+作用：组装质量报告文本（门禁、引用、Harness 等）。
+
+================================================================================
+八、LLM、可观测、快照
+================================================================================
+
+---------- 42. backend/services/llm_factory.py ----------
+作用：按 settings 创建 Chat 模型（含 mock）；可包装埋点。
+关系：图节点 get_llm；DocumentService get_tracked_llm。
+
+---------- 43. backend/services/mock_llm.py ----------
+作用：无 Key 时演示全链的假模型。
+
+---------- 44. backend/services/model_registry.py ----------
+作用：可用模型列表（给配置 API）。
+
+---------- 45. backend/api/config.py ----------
+作用：查询/更新 LLM 相关运行时配置（受控）。
+
+---------- 46. backend/services/llm_metrics.py ----------
+作用：RunMetricsCollector → run_summary（步骤耗时、token、degradation）。
+关系：Job / SSE 结束都会 emit run_summary。
+
+---------- 47. backend/services/token_estimator.py ----------
+作用：双层 Token 预算（warn 或硬拦截）。
+关系：conversation SSE 可发 TOKEN_BUDGET_EXCEEDED。
+
+---------- 48. backend/services/redis_snapshot.py ----------
+作用：Job 进度快照（可降级）；真相仍在 SQLite。
+
+---------- 49. backend/services/structured_output.py ----------
+作用：约束/解析模型结构化输出的工具函数。
+
+---------- 50. backend/services/http_headers.py / review_result_utils.py ----------
+作用：HTTP 头辅助、审查结果归一化（前端展示友好）。
+
+================================================================================
+九、RAG、知识库、记忆
+================================================================================
+
+---------- 51. backend/api/knowledge.py ----------
+作用：上传知识、检索、Dreaming API。
+关系：上传后即时索引；按 user_id 隔离。
+
+---------- 52. backend/services/rag/chunking.py ----------
+作用：文本分块（chunk_size / overlap 来自 settings）。
+
+---------- 53. backend/services/rag/embeddings.py ----------
+作用：向量化（默认 local-hash，无外部 embedding API 也能跑）。
+
+---------- 54. backend/services/rag/bm25_store.py ----------
+作用：稀疏检索（SQLite chunks）。
+
+---------- 55. backend/services/rag/milvus_store.py ----------
+作用：知识库稠密向量（Prefer Lite；挂了 degrade）。
+
+---------- 56. backend/services/rag/milvus_memory.py ----------
+作用：Agent 记忆读写（与知识库集合分离）。
+
+---------- 57. backend/services/rag/indexer.py ----------
+作用：索引 skills / 上传文档；启动时 index_skills。
+
+---------- 58. backend/services/rag/retriever.py ----------
+作用：BM25 + 向量 RRF 融合；search_with_citations。
+关系：Researcher 工具、MCP Server、生成前检索共用。
+
+---------- 59. backend/services/rag/citations.py ----------
+作用：引用结构与「无依据断言」粗检。
+
+================================================================================
+十、MCP（Server + Client）
+================================================================================
+
+---------- 60. backend/mcp_server.py ----------
+作用：本系统对外 MCP Server（stdio），暴露 search_knowledge / memory / gate。
+用途：Cursor / Claude Desktop 可直接调同一套真实实现。
+
+---------- 61. backend/mcp_ext/utility_server.py ----------
+作用：仓库自带的「外部风格」Utility MCP（get_utc_time、slugify 等）。
+关系：mcp_client 默认 stdio 目标。
+
+---------- 62. backend/services/mcp_client.py ----------
+作用：stdio → initialize → list_tools / call_tool。
+演示：
+  cd backend
+  python -m services.mcp_client list
+  python -m services.mcp_client call get_utc_time
+
+---------- 63. backend/api/mcp.py ----------
+作用：HTTP 封装 /api/mcp/status|tools|call，方便前端或脚本调试 Client。
+
+================================================================================
+十一、前端主流程（AppV2 状态机）
+================================================================================
+
+---------- 64. frontend/src/AppV2.tsx ----------
+作用：V2 总控（必读）。
+管什么：
+  viewState：form → chatting → generating-* / review-*
+  表单 formData → requirementsSummary
+  澄清 messages / sync-summary
+  useGenerationJob 驱动生成与 HITL
+  基线确认 prdBaselineConfirmed*
+  导出 ZIP、Hub handoff
+读法：先扫 useState，再搜 handle* / onGenerate*。
+
+---------- 65. frontend/src/utils/v2ViewState.ts ----------
+作用：视图状态纠偏（加载后 repairStaleViewState）、是否文档阶段。
+
+---------- 66. frontend/src/utils/deliveryStage.ts ----------
+作用：按钮/动作门禁（与后端 delivery_guards 对齐）。
+
+---------- 67. frontend/src/services/sessionService.ts ----------
+作用：load/save/防抖/导出；V2SessionData 类型定义。
+
+---------- 68. frontend/src/services/api.ts ----------
+作用：澄清 SSE 客户端等短请求。
+
+---------- 69. frontend/src/services/jobApi.ts + utils/jobWs.ts + utils/jobStream.ts ----------
+作用：创建/查询/取消 Job；WebSocket 主订阅；SSE 回退。
+
+---------- 70. frontend/src/hooks/useGenerationJob.ts ----------
+作用：前端 Job 编排核心：
+  createJob → subscribeJobWs → 写回 prd/apiDocs/prompts
+  activeJobId 自动重连
+  hitl_request → HitlBanner → sendHitl
+关系：AppV2 注入大量 setter，Hook 不直接绑整棵树。
+
+---------- 71. frontend/src/hooks/useGenerationObservability.ts ----------
+作用：阶段/agent/tool 轨迹等可观测状态。
+
+---------- 72. frontend/src/hooks/useDocumentVersions.ts ----------
+作用：版本列表面板数据。
+
+---------- 73. components/v2/* ----------
+  AuthGate / AuthPages          — 登录墙
+  FormEntryStage                — 入口选择 + 表单
+  StructuredRequirementsForm    — 结构化需求表
+  ClarificationStage            — 澄清 UI
+  HitlBanner                    — 人审条
+  KnowledgeUploadPanel          — 知识上传
+  MemorySavePanel               — 记忆相关 UI
+  V2AppHeader / SessionLoadErrorPage
+
+---------- 74. 其他常用组件 ----------
+  DocumentReviewWithVersions / DocumentVersionPanel — 审文档与版本
+  BaselineConfirmBanner — 基线确认（有高严重问题会提示）
+  GenerationStepper / ArtifactProgressBar — 步进与产物进度
+  ReadinessPanel / QualityReportPanel / ReviewResultPanel / RunSummaryPanel
+  MessageList / ChatInput — 澄清消息区
+
+---------- 75. utils / types 速查 ----------
+  structuredFormTransform.ts — 表单 ↔ 摘要互转与校验
+  clarificationState.ts / Seed / Response — 澄清状态机
+  baseline.ts / staleArtifact.ts — 基线哈希、产物过期
+  jobViews.ts / generationSteps.ts — artifact ↔ 视图/步进映射
+  hubHandoff.ts — 跳转外部 Coding Hub 交接
+  types/job.ts / document.ts / readiness.ts / qualityGate.ts — 类型契约
+
+检查点：对照 V2ViewState 画出页面跳转，并指出每阶段打哪个 API。
+
+================================================================================
+十二、评测与测试
+================================================================================
+
+---------- 76. backend/evaluation/* ----------
+  cli.py / __main__.py     — python -m evaluation ...
+  rag_langsmith.py         — Dataset + Hit@K / MRR
+  langsmith_runner.py      — 覆盖率 Judge 上传 / via-langsmith
+  judge.py / coverage.py / report.py — 离线覆盖率流水线
+  artifact_loader.py / paths.py / schemas.py
+关系：演示「追踪 / 评估 / 实验对比」；硬演示是 Dataset + evaluate。
+
+---------- 77. evals/ ----------
+  cases/     — 冻结输入案例
+  artifacts/ — 冻结产出
+  rubric/    — coverage-v1 量表
+  rag/golden.json — RAG 黄金题
+  reviews/   — 人工/自动评审 JSON
+
+---------- 78. frontend/src/evals/frozenCases.ts ----------
+作用：前端一键回填冻结案例，方便演示/回归。
+
+---------- 79. backend/tests/ ----------
+建议用测试反推不变量：
+  test_v3_capabilities.py / test_graph_interrupt.py
+  test_mcp_client.py / test_quality_gate.py
+  test_auth_isolation.py / test_delivery_quality.py
+  test_ports_and_rag.py / test_milvus_rag_lite.py
+  …
+
+================================================================================
+十三、建议的「跟读」实验（比干扫文件快）
+================================================================================
+
+1) 保存方案
+   debouncedSaveSession → POST /api/session/save → session_service.save_session
+
+2) 澄清一句
+   continue-stream → ConversationService → SSE → MessageList
+   再 sync-summary → requirementsSummary 更新
+
+3) 生成 PRD（V2/V3）
+   useGenerationJob → POST /api/jobs → WS
+   → job_runner.run_prd_job → graphs/runner → prd_graph
+   → document_versions + session 镜像
+
+4) 人审
+   WS 收到 hitl_request → HitlBanner 决策
+   → human_gate resume → 可选 writer 修订 → END
+
+5) 确认基线
+   BaselineConfirmBanner → session 打标 prdBaselineConfirmed
+   → 才允许 api-docs / prompts Job（delivery_guards）
+
+6) MCP
+   python -m services.mcp_client call get_utc_time
+
+7) 导出
+   GET /api/session/{id}/export-delivery → ZIP
+
+================================================================================
+十四、文件依赖关系简图（文字版）
+================================================================================
+
+[frontend]
+  main.tsx
+    └─ AppV2.tsx
+         ├─ FormEntryStage / StructuredRequirementsForm
+         ├─ ClarificationStage ── conversationApi ──► api/conversation.py
+         │                              └─ conversation_service / clarification_response
+         ├─ useGenerationJob ── jobApi + jobWs ──► api/jobs.py + api/ws.py
+         │         │
+         │         ▼
+         │   job_service / job_runner
+         │         │
+         │         ▼
+         │   graphs/runner ──► prd_graph ── state / a2a / tool_policy / lc_tools
+         │         │                 │
+         │         │                 ├─ llm_factory
+         │         │                 ├─ rag/* + mcp_client
+         │         │                 └─ human_gate interrupt ← ports.human_gate
+         │         ▼
+         │   document_version_service + session_service + quality_gate + harness_assert
+         ├─ DocumentReview* / BaselineConfirmBanner
+         └─ sessionService.save / export ──► api/session.py
+
+[skills]
+  config/skills.yaml → skill_loader → 注入 DocumentService / Job 生成 Prompt
+
+[mcp]
+  外部 Cursor ──stdio──► mcp_server.py（本系统工具）
+  本系统 Agent ──mcp_client──stdio──► mcp_ext/utility_server.py（外部 Utility）
+
+================================================================================
+十五、快速记忆口诀
+================================================================================
+
+1. 摘要是真相，聊天是注释。
+2. Job 可重连，取消才算停。
+3. Supervisor 指路，Worker 干活，Tools 过白名单。
+4. A2A 是信封，MCP 是外设。
+5. HITL 是人闸，Harness 是机闸，Judge 是考卷。
+6. SQLite 是账本，Redis/Milvus 挂了也能跑。
+
+================================================================================
+十六、阅读节奏建议
+================================================================================
+
+阶段          目标
+--------      ------------------------------------------------
+0.5 天        跑通 /v2 + 读 README + main/config/database
+1–2 天        Job 全链（jobs → runner → prd_graph）+ 澄清双轨
+1 天          AppV2 + useGenerationJob + 基线/导出
+1–1.5 天      V3 图细节 + MCP + Harness + RAG
+0.5–1 天      Skills + evaluation + 用 tests 反推不变量
+
+遇到不懂的符号：后端从 api/ 往下搜「谁调用它」；前端从 AppV2 往下；
+V3 从 prd_graph.py 往外扩。大文件以文件头 docstring + 关键函数为主，
+不必追求逐行扫完。
+
+—— 完 ——
+（本文与「源码阅读顺序.md」互补：那边偏日程与检查点，本文偏文件职责与结构关系。）

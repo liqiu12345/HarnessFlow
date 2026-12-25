@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "experiment_id": "review_smoke",
+  "suite": "review",
+  "dataset": "eval/datasets/review_v1.json",
+  "split": "dev",
+  "groups": [
+    {
+      "name": "baseline",
+      "mode": "ast_current"
+    }
+  ],
+  "timeout_seconds": 60,
+  "changed_fields": [],
+  "smoke": true,
+  "case_ids": [
+    "dev_exec",
+    "dev_exec_safe"
+  ]
+}

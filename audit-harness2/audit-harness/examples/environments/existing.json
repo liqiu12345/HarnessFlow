@@ -1,0 +1,16 @@
+{
+  "mode": "existing",
+  "base_url": "http://127.0.0.1:8000",
+  "readiness": {
+    "path": "/health",
+    "expected_status": 200,
+    "timeout_seconds": 30
+  },
+  "auth_refs": {},
+  "model_usage": "unknown",
+  "data": {
+    "access": "read_only",
+    "cleanup": "manual",
+    "reason": "仅运行只读验收，保留已有服务"
+  }
+}

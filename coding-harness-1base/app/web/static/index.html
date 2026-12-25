@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding Harness</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Coding Harness</h1>
+      <p class="sub">自然语言提交需求 → DeepSeek 写代码 → 查看日志 / 报告 / 简单评测</p>
+      <p id="health" class="health"></p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="run">运行</button>
+      <button class="tab" data-tab="eval">效果评测</button>
+    </nav>
+
+    <section id="tab-run" class="panel active">
+      <form id="create-form" class="card">
+        <label>需求（自然语言）</label>
+        <textarea id="requirement" rows="4" placeholder="例如：只创建一个 hello.py，打印 Hello DeepSeek"></textarea>
+        <div class="row">
+          <div>
+            <label>最大任务数</label>
+            <input id="max_tasks" type="number" min="1" max="8" value="1" />
+          </div>
+          <div>
+            <label>执行器</label>
+            <select id="executor">
+              <option value="deepseek" selected>deepseek</option>
+              <option value="claude">claude</option>
+              <option value="codex">codex</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" id="submit-btn">提交并运行</button>
+        <p id="create-msg" class="msg"></p>
+      </form>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <h2>最近运行</h2>
+            <button type="button" id="refresh-list" class="ghost">刷新</button>
+          </div>
+          <ul id="run-list" class="list"></ul>
+        </div>
+        <div class="card">
+          <h2>状态</h2>
+          <pre id="status-box" class="box">选择左侧一条运行</pre>
+          <h2>事件日志</h2>
+          <pre id="events-box" class="box tall"></pre>
+          <h2>报告</h2>
+          <pre id="report-box" class="box tall"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-eval" class="panel">
+      <div class="card">
+        <h2>简单效果评测</h2>
+        <p>跑内置 golden cases（创建小文件并检查内容），输出通过率。会调用 DeepSeek，可能花费一点时间和额度。</p>
+        <button type="button" id="eval-btn">开始评测</button>
+        <p id="eval-msg" class="msg"></p>
+        <pre id="eval-box" class="box tall">暂无评测结果</pre>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "baseline_v1",
+  "suite": "baseline",
+  "cases": [
+    {"case_id": "v0_clean", "family_id": "sequence", "split": "test"},
+    {"case_id": "v1_introduce", "family_id": "sequence", "split": "test"},
+    {"case_id": "v2_still", "family_id": "sequence", "split": "test"},
+    {"case_id": "v3_fixed", "family_id": "sequence", "split": "test"},
+    {"case_id": "v4_recurrence", "family_id": "sequence", "split": "test"},
+    {"case_id": "rule_disabled", "family_id": "controlled", "split": "test"},
+    {"case_id": "file_excluded", "family_id": "controlled", "split": "test"},
+    {"case_id": "scan_failed", "family_id": "controlled", "split": "test"},
+    {"case_id": "ruleset_changed", "family_id": "controlled", "split": "test"},
+    {"case_id": "no_baseline", "family_id": "gate", "split": "test"},
+    {"case_id": "scan_not_success", "family_id": "gate", "split": "test"}
+  ]
+}

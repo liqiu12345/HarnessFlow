@@ -1,0 +1,690 @@
+================================================================================
+Audit Harness（audit-harness2/audit-harness）源码拆解
+目标：按「调用顺序」吃透有意义的代码文件、结构关系与各自作用
+生成说明：基于仓库源码阅读整理；忽略 .venv / dist / eval/results / 缓存 / 打包 JS
+================================================================================
+
+【一句话】
+Audit Harness 是一套本机闭环的「Python 后端 Git 仓库审计工具」：
+CLI 准备项目配置与接口验收套件 → 本机 API 入队 → Worker 在隔离环境执行检查/
+代码审查/接口验收 → 产出 JSON/Markdown 报告与本地工作台展示。
+
+
+================================================================================
+第一部分：仓库顶层目录（先知道东西放哪）
+================================================================================
+
+实际代码根目录：
+  E:\Python project\project\audit-harness2\audit-harness\
+
+顶层有意义目录：
+
+1) app/                 ★ 核心 Python 包（几乎所有业务逻辑）
+2) frontend/            本地工作台前端（Vite + React/TS），构建产物进 app/web/static
+3) rules/semgrep/       Semgrep 安全规则包（随 wheel 打包进安装包）
+4) migrations/          Alembic 数据库迁移（audit_jobs / worker / environment 等演进）
+5) scripts/             构建沙箱镜像、回归验证、评测脚本（非运行时主路径）
+6) docker/              沙箱基础镜像与环境相关 Docker 资源
+7) examples/            示例项目/适配器（学习用法）
+8) tests/               pytest 单元/集成测试
+9) eval/                评测数据集、跑法与结果（研究用，不是业务入口）
+10) private/            本地私有数据占位（凭证等，不进公开输入）
+11) pyproject.toml      包定义；入口脚本 audit-harness = app.cli.main:main
+12) README.md / .env.example  使用说明与环境变量模板
+
+
+================================================================================
+第二部分：三个进程怎么配合（先建立心智模型）
+================================================================================
+
+安装后命令入口：
+  pyproject.toml → [project.scripts]
+    audit-harness / auditcli → app.cli.main:main
+
+运行时通常是「本机三件套」：
+
+┌─────────────┐   HTTP(loopback)   ┌────────────────┐
+│  CLI        │ ─────────────────► │  API Server    │
+│ app.cli.*   │                    │ app.server →   │
+│             │                    │ app.main:app   │
+└─────────────┘                    └───────┬────────┘
+                                           │ 写 DB：status=queued
+                                           ▼
+                                   ┌────────────────┐
+                                   │  Worker        │
+                                   │ app.worker     │
+                                   │  claim 任务 →  │
+                                   │  子进程跑审计  │
+                                   └────────────────┘
+
+1. CLI（前台交互）
+   - 发现 Git 仓库、交互确认环境/配置/验收套件
+   - 按需自动拉起 API + Worker（service_manager）
+   - 通过 HTTP 调用 /api/v1/... 注册项目、准备材料、创建审计、查状态/报告
+
+2. API Server（FastAPI，强制 loopback）
+   - app/server.py：校验 host 必须是本机回环，再 uvicorn 跑 app.main:app
+   - app/main.py：挂路由、本地访问中间件、异常统一包装、启动时 init_db
+   - 负责「入队与查询」，一般不长时间跑重任务
+
+3. Worker（监督进程 + 任务子进程）
+   - app/worker.py：
+     * 无参数：Worker.serve() 独占 worker.lock，轮询 claim 队列
+     * --run ...：子进程执行一次 AuditService.run()
+   - 用 claim_version / execution_id / lease / heartbeat 做「租约 fencing」
+   - 结束后 cleanup 容器/资源，再 publish 报告到 workspace 与项目 .audit-harness/reports/
+
+
+================================================================================
+第三部分：一次 `audit-harness run` 的端到端顺序（主链路）
+================================================================================
+
+建议按下面 12 步对照源码阅读，顺序即「逻辑依赖顺序」。
+
+-------- Step 0：命令解析 --------
+文件：app/cli/main.py
+作用：
+  - build_parser() 注册子命令：init/check/run/logs/service/ui/auth/worker/serve/
+    audit/cancel/status/watch/report/environment
+  - dispatch()：项目向命令转给 project_commands.execute；服务类命令转 worker/server
+  - 低层 audit 子命令可直接拼 payload 调 create_audit（偏兼容/脚本）
+
+-------- Step 1：项目向工作流（日常主入口）--------
+文件：app/cli/project_commands.py  （最大、最重要的 CLI 编排）
+作用（execute 主路径）：
+  1) discover(repo) 找到 Git 根
+  2) ensure_client → 必要时启动本机 API/Worker
+  3) register_project 注册项目
+  4) 选择运行环境（临时 Docker / Compose / 已有 HTTP 服务）
+  5) setup_config：写/改 .audit-harness/project.json
+  6) _candidate_suite：复用或 AI 生成接口验收套件
+  7) 用户确认后 create_audit 提交任务
+  8) 可选打开浏览器任务页 + 终端等待结果
+
+相关协作文件：
+  - app/cli/client.py          HTTP 客户端（带本地 access 凭证）
+  - app/cli/service_manager.py 自动 start/stop/status 本机服务
+  - app/cli/browser.py         打开工作台/任务详情
+  - app/cli/formatters.py      终端状态/报告格式化
+  - app/projects/onboarding.py 仓库内配置路径常量与读写工具
+  - app/projects/snapshot.py   冻结输入快照（提交前固定源码/材料）
+
+项目接入落盘约定（被审计仓库内）：
+  .audit-harness/project.json              运行配置
+  .audit-harness/tests/api-acceptance.json 验收套件
+  .audit-harness/reports/<audit_id>/       导出报告
+
+-------- Step 2：本机鉴权与 HTTP API --------
+文件：
+  app/security/access.py         本机凭证（digest 存储，不落明文）
+  app/security/access_http.py    LocalAccessMiddleware + /local/connect
+  app/main.py                    FastAPI 组装
+  app/api/v1/router.py           前缀 /api/v1
+  app/api/v1/routes/projects.py  项目注册/准备/环境/策略/基线/连接检查
+  app/api/v1/routes/audits.py    创建/取消/列表/状态/制品/报告/事件流
+  app/web/pages.py               工作台页面路由（静态前端）
+  app/middleware/request_logging.py  请求日志
+
+准备阶段关键 API：
+  POST /api/v1/projects/{id}/prepare   → PreparationService / 分析服务生成候选配置或套件
+  POST /api/v1/audits                  → AuditService.create 入队
+
+-------- Step 3：依赖装配 --------
+文件：app/dependencies.py
+作用：把「LLM 解析器 + Schema 校验 + 套件生成 + Docker Runner + …」焊成 AuditService
+     API 与 Worker 子进程共用同一装配函数 build_audit_service()
+
+-------- Step 4：创建任务（只入队，不执行）--------
+文件：app/services/audit_service.py → create()
+关键协作：
+  app/services/project_service.py          校验项目绑定仓库
+  app/services/project_config_resolver.py  从仓库配置补齐请求字段
+  app/projects/snapshot.py                 SnapshotStore.freeze 固定输入
+  app/runners/command_policy.py            校验启动/安装命令白名单风格策略
+  app/runners/image_policy.py              选沙箱镜像
+  app/security/target_authorization.py     已有环境目标授权令牌
+  app/api_testing/suite_validator.py       验收套件 schema 校验
+结果：DB 写入 AuditJob(status=queued, request_json=冻结请求)
+
+-------- Step 5：Worker 领取并隔离执行 --------
+文件：
+  app/execution/queue.py     TaskQueue.claim/heartbeat/finish/cancel（条件更新，防抢占）
+  app/execution/context.py   当前 Execution 上下文、phase、job_directory
+  app/execution/resources.py 任务结束清理 Docker/网络等资源
+  app/worker.py              监督进程拉子进程；子进程 run_child → AuditService.run
+
+-------- Step 6：AuditService.run 管线（核心阶段机）--------
+同一文件：app/services/audit_service.py → run()
+阶段（phase）顺序：
+
+  [workspace]
+    WorkspaceService.prepare
+      → 拷贝/检出仓库、应用 patch、准备 audit-input 目录
+    ProjectMemoryLoader.load
+      → 读工作区 .audit-harness 下的已知问题/套件等记忆
+
+  [dependencies]
+    临时环境：DependencyImageManager.resolve 构建/复用依赖镜像
+    已有环境：跳过镜像构建
+
+  [suite]
+    ApiTestService.prepare
+      → Markdown/LLM 解析 API Schema，或直接用项目套件；冻结可执行 suite
+
+  [checks]（仅临时/沙箱环境）
+    CheckPlanner 生成检查命令列表
+    逐步 _execute_step → SandboxRunner（Docker）跑 lint/测试等
+
+  [review]
+    CodeReviewService.review
+      → AST 规则 + Semgrep +（可选）补丁级 LLM 审查
+    BaselineService.compare
+      → 与项目基线对比 findings
+
+  [acceptance]
+    AcceptanceExecutionService.execute
+      → 起环境 / 对已有服务发 HTTP 验收
+      → 失败时可走 RecoveryAdvisor + RecoveryActionRegistry 自愈重试
+    EvidenceStore 核验「可信证据」（不信任工作区随便写的结果文件）
+
+  [report]
+    汇总 summary → 判定 passed/failed/error
+    ReportService + QualityService 生成结构化报告
+    finally 里永远落报告，保证失败也可查
+
+-------- Step 7：环境如何真正跑起来 --------
+临时单应用：
+  app/security/isolated.py          IsolatedApplication（容器内起目标服务）
+  app/runners/docker_runner.py      DockerSandboxRunner（跑检查命令）
+  app/mock_llm/*                    若策略要求，注入 Mock LLM 网关环境变量
+
+Compose：
+  app/environments/compose.py       受限 Compose 拉起/清理（只删任务自有资源）
+
+已有 HTTP 服务：
+  app/environments/http_execution.py  只发请求、不启动对方服务
+  app/environments/execution.py       把环境生命周期证据接到验收步骤
+  app/environments/security.py        目标地址/网络白名单等安全约束
+  app/environments/tcp_gateway.py     必要的 TCP 转发/探测辅助
+
+接口验收执行器（容器内或本机对目标）：
+  app/api_testing/http_acceptance_runner.py
+    - depends_on 图调度
+    - RequestRenderer 渲染变量
+    - JSON / SSE 断言
+
+-------- Step 8：报告与质量门禁 --------
+  app/services/report_service.py           从 AuditJob 组装 JSON 报告
+  app/services/report_markdown_renderer.py Markdown 渲染
+  app/services/quality_service.py          调用 quality 引擎
+  app/quality/engine.py                    证据→指标→打分
+  app/quality/project_gate.py              项目策略门（基线新增/复发/豁免）
+  app/quality/readable.py                  给人看的结论摘要
+  app/analysis/narrative.py                （可选）基于锁定事实的 LLM 叙述，刷新不重调模型
+  app/services/project_report_export.py    导出到被审计仓 .audit-harness/reports/
+
+
+================================================================================
+第四部分：按包拆解「有意义文件」（读完主链路后再下钻）
+================================================================================
+
+说明：空的 __init__.py 多数只是包标记，下文省略；优先列「有业务语义」的文件。
+
+
+------------------------------------------------------------------------------
+A. 入口与装配
+------------------------------------------------------------------------------
+app/cli/main.py
+  CLI 总入口与子命令分发。
+
+app/cli/project_commands.py
+  项目向交互工作流（init/check/run/...）的大脑：环境选择、配置、套件、提交、等待。
+
+app/cli/client.py
+  对 API 的封装；处理本地 access token、错误码映射。
+
+app/cli/service_manager.py
+  确保本机 serve/worker 已启动；供 run/ui 等「开箱即用」。
+
+app/cli/browser.py / formatters.py
+  打开工作台；终端友好输出。
+
+app/server.py
+  强制 loopback 的 uvicorn 启动器（audit-harness serve）。
+
+app/main.py
+  FastAPI app：路由、中间件、异常处理、lifespan 初始化。
+
+app/worker.py
+  Worker 监督器 + 单任务子进程执行器；结束后 cleanup + publish 报告。
+
+app/dependencies.py
+  生产环境 AuditService 依赖图装配。
+
+
+------------------------------------------------------------------------------
+B. 核心配置 / 错误 / 日志
+------------------------------------------------------------------------------
+app/core/config.py
+  Settings：数据根目录(~/.local/share/audit-harness/data)、DB、Worker 租约、
+  LLM、环境白名单、超时等；从仓库根 .env 读取。
+
+app/core/exceptions.py / error_codes.py
+  业务异常与对外错误码（API 统一 {code,msg,data}）。
+
+app/core/logging.py
+  日志配置、脱敏、request_id 上下文。
+
+
+------------------------------------------------------------------------------
+C. API 层
+------------------------------------------------------------------------------
+app/api/v1/router.py
+  汇总 audits + projects。
+
+app/api/v1/routes/audits.py
+  审计任务 CRUD 风格接口：创建、取消、状态、制品、报告、事件。
+
+app/api/v1/routes/projects.py
+  项目生命周期：注册、环境、基线、finding 处置、gate policy、prepare、check、latest。
+
+
+------------------------------------------------------------------------------
+D. Services（业务编排层，读这个包最划算）
+------------------------------------------------------------------------------
+app/services/audit_service.py          ★ 审计生命周期总编排（create + run）
+app/services/workspace_service.py      工作区准备（git 安全检出、材料裁剪）
+app/services/api_test_service.py       Markdown/记忆 → 冻结验收套件
+app/services/acceptance_execution_service.py  验收执行 + 自愈重试环
+app/services/recovery_actions.py       可执行的恢复动作注册表/策略
+app/services/acceptance_feedback.py    初跑与重跑证据合并为有效结果
+app/services/code_review_service.py    规则扫描 + LLM 补丁审查合并
+app/services/baseline_service.py       findings 与项目基线对比
+app/services/report_service.py         结构化报告
+app/services/report_markdown_renderer.py  Markdown
+app/services/quality_service.py        质量评估入口
+app/services/project_service.py        注册项目、策略、处置、环境版本
+app/services/project_config_resolver.py 仓库配置映射到 AuditCreateRequest
+app/services/preparation_service.py    准备阶段：有界生成候选配置/套件（不执行项目代码）
+app/services/project_analysis_service.py 首次接入时模型提出运行配置建议
+app/services/repository_acceptance_service.py 仓库发现接口 → 可确认草稿套件
+app/services/interface_compilation.py  接口草稿编译为正式套件结构
+app/services/basic_acceptance.py       通用只读依赖绑定（避免领域硬编码）
+app/services/openapi_baseline.py / openapi_material.py
+                                       OpenAPI 材料与基线辅助
+app/services/project_report_export.py  报告导出到用户仓库
+app/services/storage_migration.py      存储布局迁移辅助
+
+
+------------------------------------------------------------------------------
+E. Analysis（准备期 AI：只读、有预算、不执行项目）
+------------------------------------------------------------------------------
+设计原则：模型只能在「已消毒的输入视图」上 list/search/read；不能随便读盘跑代码。
+
+app/analysis/controller.py
+  AnalysisWorkspace：工具调用沙箱 + accept_analysis + run_analysis。
+
+app/analysis/inputs.py
+  捕获准备期输入视图（范围：full/branch/worktree/commit）。
+
+app/analysis/discovery.py / discovery_materials.py
+  首次使用：在冻结仓库视图上做有界接口发现。
+
+app/analysis/interface_draft.py
+  接口验收草稿（LLM 结构化输出）与规范化。
+
+app/analysis/openapi_index.py
+  OpenAPI 索引/脱敏。
+
+app/analysis/suite_review.py
+  对候选套件的审查/补测建议。
+
+app/analysis/memory.py
+  分析过程可用的记忆视图。
+
+app/analysis/narrative.py
+  任务结束后基于锁定事实生成可读叙述。
+
+
+------------------------------------------------------------------------------
+F. Projects（被审计仓侧约定）
+------------------------------------------------------------------------------
+app/projects/onboarding.py
+  CONFIG/SUITE 路径、git 包装、原子写配置、工具检查。
+
+app/projects/snapshot.py
+  控制器拥有的输入快照：入队前冻结源码与材料摘要。
+
+app/projects/input_policy.py
+  哪些文件算材料/输出；patch 过滤；裁剪构建产物。
+
+app/projects/paths.py
+  仓库路径解析、git identity。
+
+
+------------------------------------------------------------------------------
+G. API Testing（套件模型与执行器）
+------------------------------------------------------------------------------
+app/api_testing/suite_validator.py     套件 JSON 结构校验
+app/api_testing/schema_validator.py    API Schema 校验
+app/api_testing/test_suite_freezer.py  冻结 suite（可复现）
+app/api_testing/http_acceptance_runner.py  ★ HTTP 验收执行主程序
+app/api_testing/request_renderer.py    请求模板/变量渲染
+app/api_testing/json_assertions.py     JSON 断言引擎
+app/api_testing/sse_assertions.py      SSE 断言
+app/api_testing/read_extraction.py     从响应提取下游依赖变量
+app/api_testing/json_tools.py          JSON 路径等小工具
+
+
+------------------------------------------------------------------------------
+H. Generators / Parsers / Planners / Providers
+------------------------------------------------------------------------------
+app/parsers/api_document_parser.py
+  LLM 把 API Markdown → ApiSchemaDocument。
+
+app/parsers/basic_log_parser.py / evidence_parser.py
+  沙箱日志/证据解析接口与基础实现。
+
+app/generators/acceptance_test_generator.py
+  Schema → 可执行 AcceptanceTestSuite（含断言模板）。
+
+app/planners/check_planner.py / profiles.py
+  按 profile（如 python-basic）生成本地检查命令计划。
+
+app/providers/llm/base.py
+  LLM Provider 抽象。
+
+app/providers/llm/openai_compatible.py
+  OpenAI 兼容 Chat Completions 客户端（含超时、日志脱敏）。
+
+
+------------------------------------------------------------------------------
+I. Runners / Dependency Images / Environments
+------------------------------------------------------------------------------
+app/runners/sandbox_runner.py     抽象接口
+app/runners/docker_runner.py      Docker 实现（检查命令隔离执行）
+app/runners/command_policy.py     命令安全策略
+app/runners/image_policy.py       镜像选择策略
+
+app/dependency_images/detector.py / fingerprint.py / builder.py / models.py
+  检测依赖清单 → 指纹 → 构建/复用「项目依赖镜像」加速重复审计
+
+app/environments/compose.py / http_execution.py / execution.py / security.py / tcp_gateway.py
+  三类环境生命周期与安全边界（见第三部分 Step 7）
+
+app/security/isolated.py
+  单应用临时环境：目标进程与验收执行隔离
+
+
+------------------------------------------------------------------------------
+J. Code Review
+------------------------------------------------------------------------------
+app/code_review/scanner.py          AST 确定性规则扫描
+app/code_review/semgrep_adapter.py  调 Semgrep + rules/semgrep
+app/code_review/context_review.py   变更上下文的 LLM 审查
+app/code_review/patch_scope.py      从 patch 抽出 Python 文件范围
+app/code_review/merge.py            多来源 finding 合并去重
+app/code_review/fingerprint.py / identity.py / ruleset.py / migration.py / models.py
+  finding 身份、规则集元数据、旧 AST→Semgrep 迁移、结果模型
+
+
+------------------------------------------------------------------------------
+K. Quality / Baseline
+------------------------------------------------------------------------------
+app/quality/engine.py         总引擎
+app/quality/evidence.py       证据收集
+app/quality/metrics.py        指标抽取
+app/quality/scoring.py        打分
+app/quality/confidence.py / rubric.py / models.py
+app/quality/execution_facts.py  执行事实视图
+app/quality/project_gate.py   项目门禁（相对基线的通过条件）
+app/quality/readable.py       可读结论/投递记录
+
+app/baseline/compare.py       代码审查结果与基线 diff 分类（new/recurrence/...）
+
+
+------------------------------------------------------------------------------
+L. Memory（三类记忆）
+------------------------------------------------------------------------------
+app/memory/task_memory.py
+  单次任务事件流 → execution-events.jsonl（可被 logs/events API 消费）
+
+app/memory/project_memory.py / models.py
+  工作区 .audit-harness 项目记忆（已知问题、套件等）
+
+app/memory/recovery_memory.py
+  自愈记忆：项目内精确签名 + 跨仓粗粒度成功经验
+
+app/memory/test_suite_cache.py
+  LLM 生成套件缓存（同文档同模型版本命中）
+
+app/memory/constants.py
+  TrustLevel / MemoryScope 等枚举
+
+
+------------------------------------------------------------------------------
+M. Execution（队列与资源）
+------------------------------------------------------------------------------
+app/execution/queue.py      DB 队列 + fencing
+app/execution/context.py    当前执行身份、阶段名
+app/execution/resources.py  资源清理
+app/execution/view.py       给报告用的执行视图
+
+
+------------------------------------------------------------------------------
+N. Security（横切安全）
+------------------------------------------------------------------------------
+app/security/access.py / access_http.py   本机单用户访问控制
+app/security/files.py                     私有目录读写、路径逃逸防护
+app/security/paths.py                     git 参数消毒、忽略目录、树校验
+app/security/evidence.py                  Trusted Evidence Store（控制器核验）
+app/security/artifacts.py                 对外公开制品类型与脱敏
+app/security/credentials.py               凭证引用（不把密钥写进项目文件）
+app/security/target_authorization.py      连接已有环境前的明确授权
+app/security/worker.py                    Worker 相关安全辅助
+app/security/isolated.py                  见上
+
+
+------------------------------------------------------------------------------
+O. DB / Models / Repositories / Schemas
+------------------------------------------------------------------------------
+app/db/base.py / session.py
+  SQLAlchemy Base；aiosqlite 异步引擎；init_db
+
+app/models/audit_job.py
+  任务主表：状态机、租约字段、request_json、summary、环境相关
+
+app/models/audit_step.py
+  步骤（检查/验收/恢复等）执行记录
+
+app/models/audit_artifact.py
+  制品路径索引（报告、suite、审查结果…）
+
+app/models/registered_project.py
+  已注册项目
+
+app/models/finding_disposition.py / gate_policy.py
+  finding 人工处置；门禁策略版本
+
+app/models/project_recovery_memory.py / recovery_outcome.py
+  项目恢复记忆与结果
+
+app/models/cross_recovery_candidate.py / cross_recovery_experience.py
+  跨项目恢复候选与沉淀经验
+
+app/repositories/audit_repository.py / step_repository.py / artifact_repository.py
+  持久化访问封装
+
+app/schemas/audit.py / audit_summary.py / environment.py / acceptance_test.py /
+         api_schema.py / execution_facts.py / mock_llm.py / common.py
+  Pydantic 请求/响应/领域模型（API 边界与冻结输入的合同）
+
+
+------------------------------------------------------------------------------
+P. Mock LLM（审计目标服务用的假模型网关）
+------------------------------------------------------------------------------
+目的：被审计项目若调用 LLM，可在沙箱里改走 Mock，避免外部费用/不稳定。
+
+app/mock_llm/gateway.py      本地假 OpenAI 兼容网关
+app/mock_llm/profiles.py     行为画像
+app/mock_llm/responses.py    预设响应
+app/mock_llm/env_detector.py 注入到沙箱的环境变量探测/装配
+
+
+------------------------------------------------------------------------------
+Q. Web / Frontend
+------------------------------------------------------------------------------
+后端：
+  app/web/pages.py           工作台 HTML 入口与静态资源挂载
+
+前端源码（frontend/src/）：
+  main.tsx                   入口
+  api.ts                     调本机 API
+  model.ts                   前端类型/状态模型
+  TaskList.tsx / TaskDetail.tsx  任务列表与详情
+  ReportMarkdown.tsx         报告渲染
+  components.tsx / icons.tsx / usePolling.ts / style.css
+构建后落到 app/web/static/assets/（运行时读静态文件即可）
+
+
+------------------------------------------------------------------------------
+R. Utils
+------------------------------------------------------------------------------
+app/utils/id_generator.py    id 生成
+app/utils/time.py            utc_now
+app/utils/process.py         sha256、截断日志尾等
+
+
+================================================================================
+第五部分：数据落在哪里（调试时去哪找）
+================================================================================
+
+1) 本机全局数据（默认）
+   ~/.local/share/audit-harness/
+     access/          本机凭证（auth init）
+     data/
+       audit_harness.db          SQLite 主库
+       audits/<audit_id>/...     工作区、executions、runner.log、report.*
+       trusted-evidence/...      控制器签发的可信验收证据
+       cache/test-suites/        套件 LLM 缓存
+       cache/recovery/           恢复相关缓存
+       logs/                     app.log / error.log
+
+2) 被审计仓库内
+   .audit-harness/project.json
+   .audit-harness/tests/api-acceptance.json
+   .audit-harness/reports/<audit_id>/report.md|json
+   （可选）PROJECT.md、compose.yaml 等接入材料
+
+3) 数据库演进
+   migrations/versions/
+     0001_initial → 0002_audit_mode → 0003_memory → 0004_environment → 0005_worker
+
+
+================================================================================
+第六部分：关键设计原则（读代码时抓住这些「不变式」）
+================================================================================
+
+1) 决策与生成分离
+   - 人/确定性代码做最终决策（是否覆盖配置、是否提交审计）
+   - 模型只「提议」配置/套件/叙述；prepare 路径明确写着 never executes project code
+
+2) 输入冻结
+   - SnapshotStore / input_snapshot：queued 之后执行的是冻结视图，不是用户磁盘上漂移的内容
+
+3) 证据不信任工作区随便写的文件
+   - EvidenceStore + reference；验收通过必须以控制器核验的 trusted evidence 为准
+
+4) Worker fencing
+   - claim_version + execution_id + lease；条件 UPDATE，避免双执行器写坏同一任务
+
+5) 环境所有权清晰
+   - temporary：工具负责启动和清理
+   - existing：用户负责启动；工具只连接（需明确授权）
+
+6) 密钥不出仓
+   - auth 用本机 credential 引用；不把真实 Header 值写进 project.json / API payload / 终端
+
+7) 失败也可审计
+   - run() 的 finally 永远写报告；cleanup 失败会把 passed 降级为 error（见 worker.publish）
+
+
+================================================================================
+第七部分：建议阅读顺序（快速吃透路线图）
+================================================================================
+
+第 1 天（建立全局图，约 2–3 小时）：
+  1. README.md
+  2. pyproject.toml（入口）
+  3. app/cli/main.py → project_commands.execute 骨架
+  4. app/server.py → main.py → api/v1/routes/*.py
+  5. app/worker.py + execution/queue.py
+  6. app/services/audit_service.py 的 create() 与 run() 阶段注释
+
+第 2 天（准备与套件）：
+  7. projects/onboarding.py + snapshot.py
+  8. services/preparation_service.py + project_analysis_service.py
+  9. analysis/controller.py + discovery.py
+  10. api_test_service.py → generators + parsers + suite_validator
+
+第 3 天（执行与隔离）：
+  11. workspace_service.py
+  12. runners/docker_runner.py + dependency_images/*
+  13. environments/* + security/isolated.py
+  14. acceptance_execution_service.py + api_testing/http_acceptance_runner.py
+  15. memory/recovery_memory.py + recovery_actions.py
+
+第 4 天（审查、质量、报告、前端）：
+  16. code_review_service.py + code_review/*
+  17. quality/* + baseline/compare.py + report_*
+  18. security/evidence.py + artifacts.py + access*
+  19. frontend/src/*（工作台如何消费 API）
+
+
+================================================================================
+第八部分：模块关系简图（文字版）
+================================================================================
+
+  CLI(project_commands)
+      │ HTTP
+      ▼
+  API(projects/audits routes)
+      │
+      ├─ PreparationService / Analysis* / RepositoryAcceptance*
+      │     （只生成候选，写回用户确认后的 .audit-harness）
+      │
+      └─ AuditService.create → DB queued
+                │
+                ▼
+           Worker.claim
+                │
+                ▼
+           AuditService.run
+                │
+     ┌──────────┼──────────────┬──────────────┬─────────────┐
+     ▼          ▼              ▼              ▼             ▼
+ Workspace  ApiTestSuite   SandboxChecks  CodeReview   Acceptance(+Recovery)
+     │          │              │              │             │
+     └──────────┴──────────────┴──────────────┴─────────────┘
+                                │
+                                ▼
+                     Quality + Report + Export
+                                │
+                                ▼
+              DB artifacts + 项目 .audit-harness/reports + 工作台 UI
+
+
+================================================================================
+第九部分：可以暂时不深挖的内容（省时间）
+================================================================================
+
+- eval/results/** 海量运行产物
+- app/web/static/assets/*.js 打包产物（看 frontend/src 即可）
+- scripts/verify_*.py 主题回归脚本（理解主路径后再看）
+- mock_llm 细节（除非你关心「被审计服务调 LLM」场景）
+- 各 __init__.py、纯 re-export、过时 legacy 分支（audit_service 里 environment=None 的旧路径）
+
+
+================================================================================
+文件结束
+================================================================================

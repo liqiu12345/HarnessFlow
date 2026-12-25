@@ -1,0 +1,12 @@
+diff --git a/eval/sources/change_patches/owasp_BenchmarkTest00512/after.py b/eval/sources/change_patches/owasp_BenchmarkTest00512/after.py
+--- a/eval/sources/change_patches/owasp_BenchmarkTest00512/after.py
++++ b/eval/sources/change_patches/owasp_BenchmarkTest00512/after.py
+@@ -50,7 +50,7 @@
+ 			argStr = "cmd.exe /c "
+ 		else:
+ 			argStr = "sh -c "
+-		argStr += f"echo {param}"
++		argStr += f"echo {bar}"
+ 
+ 		try:
+ 			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding="utf-8")

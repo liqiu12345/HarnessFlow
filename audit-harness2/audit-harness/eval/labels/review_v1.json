@@ -1,0 +1,1015 @@
+{
+  "dataset_version": "review_v1",
+  "labels": [
+    {
+      "case_id": "owasp_BenchmarkTest00011",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00012",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00073",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00074",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00075",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00099",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00100",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00156",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00157",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00158",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00159",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00160",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00161",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00162",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00163",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00165",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00166",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00167",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00168",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00192",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00263",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00264",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00267",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00268",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00283",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00284",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00285",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00286",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00287",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00342",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00343",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00344",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00345",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00346",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00347",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00350",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00422",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00423",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00424",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00425",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00426",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00431",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00432",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00454",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00455",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00503",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00504",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00511",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00512",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00599",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00600",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00601",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00602",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00603",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00606",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00607",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00728",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00729",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00730",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00736",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00755",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00818",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00819",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00820",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00821",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00822",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00890",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00891",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00892",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00893",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00894",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00899",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00900",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00986",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00987",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00988",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00989",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01021",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01097",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01098",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01164",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01165",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01166",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01167",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01173",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01188",
+      "category": "codeinj",
+      "cwe": "94",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01191",
+      "category": "cmdi",
+      "cwe": "78",
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-004"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01203",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01229",
+      "category": "sqli",
+      "cwe": "89",
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-005"
+      ],
+      "evidence_ref": "eval/labels/owasp_python_expected_subset.csv"
+    },
+    {
+      "case_id": "custom_secret",
+      "category": "hardcoded_secret",
+      "cwe": null,
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-001"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_secret_safe",
+      "category": "hardcoded_secret",
+      "cwe": null,
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-001"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_timeout",
+      "category": "missing_timeout",
+      "cwe": null,
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-REL-001"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_timeout_safe",
+      "category": "missing_timeout",
+      "cwe": null,
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-REL-001"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_swallow",
+      "category": "swallowed_exception",
+      "cwe": null,
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-REL-002"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_swallow_safe",
+      "category": "swallowed_exception",
+      "cwe": null,
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-REL-002"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_tls",
+      "category": "tls_verify_disabled",
+      "cwe": null,
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-006"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_tls_safe",
+      "category": "tls_verify_disabled",
+      "cwe": null,
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-006"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_long",
+      "category": "long_function",
+      "cwe": null,
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-MAINT-001"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "custom_long_safe",
+      "category": "long_function",
+      "cwe": null,
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-MAINT-001"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "dev_exec",
+      "category": "codeinj",
+      "cwe": null,
+      "expected_safe": false,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    },
+    {
+      "case_id": "dev_exec_safe",
+      "category": "codeinj",
+      "cwe": null,
+      "expected_safe": true,
+      "expected_rules": [
+        "PY-SEC-002"
+      ],
+      "evidence_ref": "eval/labels/rule_map.json"
+    }
+  ]
+}

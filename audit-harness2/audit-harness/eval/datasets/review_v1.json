@@ -1,0 +1,1738 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "review_v1",
+  "suite": "review",
+  "rule_map": "eval/labels/rule_map.json",
+  "uncovered_categories": {
+    "pathtraver": 168,
+    "xpathi": 186,
+    "xxe": 28,
+    "weakrand": 326,
+    "hash": 151,
+    "securecookie": 39,
+    "redirect": 34,
+    "trustbound": 37,
+    "ldapi": 29,
+    "deserialization": 54,
+    "xss": 89
+  },
+  "cases": [
+    {
+      "case_id": "owasp_BenchmarkTest00011",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00011",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00011.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "89c30b95eb2bfd6978be29cd0a7f883f006606ce5c958f0747e25e551ac2a7d1"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00012",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00012",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00012.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "fd90bac85ce2fe311dedb3372dc8ec4037dbe6de2d4955bcc89cdb56187cffd7"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00073",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00073",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00073.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "6314bcc14c605c9d3d21c23d801a3a0fe03ffa8d6635776b3492f6cda007a122"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00074",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00074",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00074.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "805fe3b4a9d999163593958cb195d76818ee1e58d2a950bc842221a47456240e"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00075",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00075",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00075.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "443f71145aac0d9feb700ad02210f3bf27a874190dcdda8ba82232c4654f455e"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00099",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00099",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00099.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "70a1ae553181b4ea78e6dec87c0c7ca73fdf1a9babbfeec062ea3465a8e64f8c"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00100",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00100",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00100.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "08ce4c5a2bdc9a1187e3d7900966020e876ada0505968b8e111d694ab0770113"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00156",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00156",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00156.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "ea16ae72984b3afe3bd69b60f2189975866a72e9ecd3763059b46517a31a062a"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00157",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00157",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00157.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "1f2497bd5c7d50330acdc6f1d0bf3cec86b4627e761d8c8f0fb9b78600dd98fc"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00158",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00158",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00158.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "bf310860a3a6716d6de2c12740eec2dbd8a2792f15086c4840a60466c74034ca"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00159",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00159",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00159.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "dc303f7723cb57dbf3339e08a8beac977064def27d99dcbdb48d6231836994b5"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00160",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00160",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00160.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "a0a5b629d6c62d373f5adedccab68738844d97a4c6f696603fda0b93c096bad0"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00161",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00161",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00161.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "5b7fff85449c25547a5beea20039187be606733bbbfef06d0ef431d896395a8b"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00162",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00162",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00162.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "27b39b04367f4348b9950c042427ad1e212d32f236d3ebf6bbe49c76e4f62e6c"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00163",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00163",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00163.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "dc76498b69bf71d97b63e4fd586c1d69c43f63bb86a41be57e5bb69f6cd35f6b"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00165",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00165",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00165.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "11ed0026305523bca64fc4b16190f59e84074a9ff266a64c884ec9b2839457fb"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00166",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00166",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00166.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "54ada57a1c31ebd7b19e93833bad94d85f9d01e73364b5a1b0a3f7d3ecda922d"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00167",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00167",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00167.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "9ccadb894c12ca6ad016aee03830140737f3872c8c3d7bd520814316724a4fd6"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00168",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00168",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00168.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "4ac770cd0c09bb7f0836026f44bfbef036d499eead2925ef195824e2605df169"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00192",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00192",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00192.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "3b5fc1f1625dcde200acf3c2933dac865dae84477d06ba789c6b5d7c43edfd47"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00263",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00263",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00263.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "8f6788c7952296b80e61f5bbd43bbc8f839b1b2ea81b7cd5844eb640e785ab3f"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00264",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00264",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00264.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "37e211f44b3b847bd05358b6ee5cc8d29480db8e0cb277f302038abb83c929e3"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00267",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00267",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00267.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "5a084613e1d0d2707291563b6eda8ee1684fa652a1dfa0f27f60f8896596982a"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00268",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00268",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00268.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "09ccb3f44e83f14c03b428ade533fdc4d2b8d640b921fbb0803ed22b3511c1ff"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00283",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00283",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00283.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "bf968127a920a0a08989f45faeb2e61ffadf2ab23d46730b4ebd96c1c0929ab4"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00284",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00284",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00284.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "04c951a90cf18546dc9d73adaf38c77a89c4a5feb4dc735ad86e94da26ffccf6"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00285",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00285",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00285.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "bd9be34440c1eb16874bd2884504d544294d55dee813dc41639e825fcfbab283"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00286",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00286",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00286.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "c2bb522f9a9fce4f5ae4e28ad1d9f3a4d79fc22582bcd054ef698e681015fb82"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00287",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00287",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00287.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "1b9c652c64ed5ff27094d50029745be8262c4f1bb6d1eb464021155ae11581d6"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00342",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00342",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00342.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "1c6ed47f97f360e6c3acff24b898e7e2110996bd5918355f4728cd7aaf6e165e"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00343",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00343",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00343.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "ce3006b28c03e5f892f9f388d10e95088a5153b3a5f1d6e2055c39b244748c5f"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00344",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00344",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00344.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "306827934eb6796baef118c3fb5860f4d48eac8594a9b77d51374f81aea749d6"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00345",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00345",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00345.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "e8bea0d882d6c2cb82e3f0639a02647622d2eeb96b673f12a62288da93db278f"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00346",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00346",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00346.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "3942c43bb5176713ced8faf7777a09dc3c014dff814c84cefebce09b517241ff"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00347",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00347",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00347.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "6a8797e90985961e51aa93d9a46ea646a52635285a9deb9558629b59fa657b31"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00350",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00350",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00350.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "52eeea7199c73ff35fdb3e260ed647337df16f962f40a7e5b2e2854eed3c6476"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00422",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00422",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00422.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "e16bed57525e8e1b27cd724cedac15deb040dca744d702b92b109192ba2b9a5c"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00423",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00423",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00423.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "8244ce76291f95097d98225a1ddf12e7ba445da09aff9532c555e4d5445f23c7"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00424",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00424",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00424.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "80c8864eb65a9b446ffe9f80e25d7aaf11d2746bdcd0ce8cec1c8ac5c336aaf3"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00425",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00425",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00425.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "badca856232d750d871edc374e1f86f4a9a3c7bb783944bec295f48d081880a6"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00426",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00426",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00426.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "ad6a8e062b226c80882e82f29a128699297e5999db7ba3c6f6bbd4d02419f9e4"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00431",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00431",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00431.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "8a9aeea0ecab0b766af73a0152b1a3999e023e6e7e0bd078bbd3d46a47c3911d"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00432",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00432",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00432.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "37871e4ee62d7aa94e3c96f0e5062c4540adc831e64cac04311df5e343f199c2"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00454",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00454",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00454.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "855ea60577a8728f5b52c6fc2f68ba449888f50538ab3a7e151ce96a9b3c754d"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00455",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00455",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00455.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "dd5e271f9ac139e7ac99bbde78145027d789ae63357bbcdc5dd5c1987b050eeb"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00503",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00503",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00503.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "23d572933a63dbafc9565acb6b6ccb16d79703cb9c6fa17c1abb4912771f8ae0"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00504",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00504",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00504.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "fb969cc8da38a1d92352aa0e8ff5abb90f502d2a26117fdb3f023b09ed4ed16c"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00511",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00511",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00511.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "60eb453e6e3ddcff7e1576e617c58fe4736cca9b736ae11e2c9a5489c95b08e1"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00512",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00512",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00512.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "6fea4f65eb817b5051660be2a3cdc3378356fc7a8aab31dda3cf8cc3b2f4015d"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00599",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00599",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00599.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "d3e8adc582ab3d6e032b763789379091a3e3d6ca63fd9158e18ad55290173d94"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00600",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00600",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00600.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "1252055c6d5eb366d70c6f17f50d3db4e5c614374d6eedb2be55e9d6801ee8d4"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00601",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00601",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00601.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "bbbdbf0094156cf6dadda45a1fddf8fabdc0d05b4b5bdace3775f37e3df21040"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00602",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00602",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00602.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "8307a4b47f229b4a689167dce0b96940281ae2077eca9dac30c6d35423dde51a"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00603",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00603",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00603.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "705f6c48c2f30ab1070fa187440064c1676a71dae4377535599d38a0fe0f6923"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00606",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00606",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00606.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "aee8066efd44591f50004069ac8d23fe17f239845f2f2b40d132629142f547f1"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00607",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00607",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00607.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "fbe750cdc750a6fc43eee7d6a5b76f1bfd1d4917bffe794319d304265ee42e82"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00728",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00728",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00728.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "4948a056205fd1c832ad194aa94c7b04c93ea998b68e28f2959715c50696d13f"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00729",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00729",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00729.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "24243ddb5ce663fb8725714ed4a751db76967b5fa0158af3a37a7b9c6dc38a09"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00730",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00730",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00730.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "2126b277ce092a36f30dd8a2305a60e803be717071ab417d1e6b29c2b132d2f2"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00736",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00736",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00736.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "7bc66f88647cbdaf7ab7bd358b8f3b9ec7dd1f5d3ef50e809bcb0de3ff583e05"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00755",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00755",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00755.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "019bea7eb9b7edddec2bf8adbcd2fa0a8fd88f14399f0236533d8feee0dd3bdd"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00818",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00818",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00818.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "03e86c5de51c8f0e9a01331571f53852b6d80405e23fccfbfd48ccb727650ee6"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00819",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00819",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00819.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "45c84b5a7c93aa0361edb4288b3e3e3a38968eb0ca95787369b3241756eeb8a3"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00820",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00820",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00820.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "d69929fb437c36029622d36cfd096c8e3735787bb1c9680c16bd5d80f4460959"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00821",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00821",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00821.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "39ed9366e976ad5f4ae1ec8d8bd725693f5b0487a3a5a620a858e5c976ff4393"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00822",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00822",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00822.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "a7e3644b617d6ffe34562526741ddcb7bad97478e710fa66b9e40b2a8043f539"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00890",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00890",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00890.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "d09f6d15ed5aae76476f4d6377a34aeb7a51edcf9d3e49a8431cfef9215e477b"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00891",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00891",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00891.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "62875d49da9f3427e58592e6bb2a71d8e121054d45b47393e3fb21a74b36f172"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00892",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00892",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00892.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "48654673286abcb6e3704251980dd8a661dd776258140387dd8e436fe4bf4562"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00893",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00893",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00893.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "bf12aec2e97161286417d8b438a9b8996ddc3798197e53b85c9fe3d9c91ff63b"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00894",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00894",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00894.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "7b3163863c4162d4481f54061c2823e0d3c90a787c4b6c7dbfa94dd20867bc4b"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00899",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00899",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00899.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "3011b4f24753f7ff6cbe922efbdffe2d10fcb5f5a981d842143f68e3f3ac22bf"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00900",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00900",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00900.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "218fe6f12081d65dd6b4d6b6dc23f2c28751ddd673572fac1269071949e92b32"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00986",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00986",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00986.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "742d44414c81a7dbac0cd99ec96ec14c26905f7e41a10bb0d7a2097da71aafa2"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00987",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00987",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00987.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "efe375ca877668c453bb63596f0dbf031dd3730f2e9eb90b350640fdfcb902b4"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00988",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00988",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00988.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "f0a0255dc84a1f0ef10c4c25668e48a89ee7eab4453726482fe419a10c2067ff"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest00989",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest00989",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest00989.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "a0918b418a76604ce2b296ed3710c6459f6005a7017ddf54bc51539178912272"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01021",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01021",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01021.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "b3fe3aa17e8be2c9bf38c108f23662f7f22350d0f30ba5338206b10fffdf6ffe"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01097",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01097",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01097.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "09cffddc1f408d4fd05026a71f8c6a1179c1fd0e42c7cb3010e83b53b58908d9"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01098",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01098",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01098.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "9ee4aded003903a95c07e7811c97ab2ff1adc65234267ddd87d2a250610b9580"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01164",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01164",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01164.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "d07b1423cdf636bbba29c05ad79cfe7eecdb33023a5e2a9e9e13d4a74332447c"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01165",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01165",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01165.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "22c315e7b4d6e41444eb36a28db4593c23ab48cf52dcc7fe2de566d2738ecefd"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01166",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01166",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01166.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "3e80a4c66d6a6c69de1e21818026fdbe43b9ff0634d02bd047d8e4e6c64cb391"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01167",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01167",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01167.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "b02d24512c10d3165effaa48336cb808e1884f86782d8ce6a295b236708dcf6a"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01173",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01173",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01173.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "cab02e797999547489e145d4fed01cffa2d1e6b7b966868223b2cb2ab486e74b"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01188",
+      "family_id": "owasp_codeinj",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01188",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01188.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "982d445efadff613e947398496e77bcd17e94a48a50949772463f005906fa949"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01191",
+      "family_id": "owasp_cmdi",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01191",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01191.py"
+      ],
+      "label_scope": [
+        "cmdi"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "39bb4b833002ed60f6d8325c1279788d16ae8fb30ab48a44bb466cab1ebc23aa"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01203",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01203",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01203.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "c64b6f718f3f71b54a57ac51dc365464852920ee790dfd7f7e476cc4971e0922"
+    },
+    {
+      "case_id": "owasp_BenchmarkTest01229",
+      "family_id": "owasp_sqli",
+      "split": "test",
+      "source": "owasp_python",
+      "source_ref": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba:BenchmarkTest01229",
+      "language": "python",
+      "source_files": [
+        "eval/sources/owasp_python/testcode/BenchmarkTest01229.py"
+      ],
+      "label_scope": [
+        "sqli"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "97abd2eeba88d2ddaff592e056089e489dca3ab3868ef781099c25d8bb1d6655"
+    },
+    {
+      "case_id": "custom_secret",
+      "family_id": "custom_secret",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c01.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c01.py"
+      ],
+      "label_scope": [
+        "hardcoded_secret"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "1e503462ee59bdab50d194b164132a0108ac89a2130d8ed95b5d18f5483173e2"
+    },
+    {
+      "case_id": "custom_secret_safe",
+      "family_id": "custom_secret",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c02.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c02.py"
+      ],
+      "label_scope": [
+        "hardcoded_secret"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "fef3430102ebd1961c31cf0e04fbd585a28a9253598622a6d08c6741e841c58a"
+    },
+    {
+      "case_id": "custom_timeout",
+      "family_id": "custom_timeout",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c03.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c03.py"
+      ],
+      "label_scope": [
+        "missing_timeout"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "8cb073189f3ea24728699f32de95a01e761ff6b3f3a88cf6f71ed005fb8654b4"
+    },
+    {
+      "case_id": "custom_timeout_safe",
+      "family_id": "custom_timeout",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c04.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c04.py"
+      ],
+      "label_scope": [
+        "missing_timeout"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "726ed957c4b2caf3aa995118a7c6e9afc53714d71b05483ea47e036a0453eee0"
+    },
+    {
+      "case_id": "custom_swallow",
+      "family_id": "custom_swallow",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c05.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c05.py"
+      ],
+      "label_scope": [
+        "swallowed_exception"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "6909ce58dad05f2608e3d5c1b0225ab53ae5fefcaad546ae6870eda55ae5377b"
+    },
+    {
+      "case_id": "custom_swallow_safe",
+      "family_id": "custom_swallow",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c06.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c06.py"
+      ],
+      "label_scope": [
+        "swallowed_exception"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "2ab3256bcc328939e67f3eede87b27c43d0d82bffe94a2f4a7458f3488949857"
+    },
+    {
+      "case_id": "custom_tls",
+      "family_id": "custom_tls",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c07.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c07.py"
+      ],
+      "label_scope": [
+        "tls_verify_disabled"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "1d32b69154f8f165884d5c8930f10a4812125f3be8be265b29148baed367b7de"
+    },
+    {
+      "case_id": "custom_tls_safe",
+      "family_id": "custom_tls",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c08.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c08.py"
+      ],
+      "label_scope": [
+        "tls_verify_disabled"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "2b3a2e0eafaaa74eea310234122e713cf3aa767d53e3203fe4873aca4778d337"
+    },
+    {
+      "case_id": "custom_long",
+      "family_id": "custom_long",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c09.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c09.py"
+      ],
+      "label_scope": [
+        "long_function"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "101261c5d121a0fe9a0ca0bdaaddc1033b0b6e5dc21e029d9784c2811eaee148"
+    },
+    {
+      "case_id": "custom_long_safe",
+      "family_id": "custom_long",
+      "split": "test",
+      "source": "custom",
+      "source_ref": "c10.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/c10.py"
+      ],
+      "label_scope": [
+        "long_function"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "714c6465d2d6fc4b84e191b1170a4a623671a46da727d3fecb409dd31afb8394"
+    },
+    {
+      "case_id": "dev_exec",
+      "family_id": "dev_exec",
+      "split": "dev",
+      "source": "custom",
+      "source_ref": "d01.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/d01.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": false,
+      "sha256": "f95b6b33bbb13003f7fb9b18e8d746c96d659ba09c251cede42db8eb23c9e692"
+    },
+    {
+      "case_id": "dev_exec_safe",
+      "family_id": "dev_exec",
+      "split": "dev",
+      "source": "custom",
+      "source_ref": "d02.py",
+      "language": "python",
+      "source_files": [
+        "eval/sources/custom/d02.py"
+      ],
+      "label_scope": [
+        "codeinj"
+      ],
+      "measurement_group": "in_scope",
+      "expected_safe": true,
+      "sha256": "a40c04aa22c369fa354406d31613f110878d800e33ddd428e124b513762b3635"
+    }
+  ]
+}

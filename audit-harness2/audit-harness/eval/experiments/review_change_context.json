@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "experiment_id": "review_change_context",
+  "suite": "review",
+  "dataset": "eval/datasets/review_change_v1.json",
+  "split": "test",
+  "groups": [
+    {
+      "name": "context",
+      "mode": "change_llm"
+    }
+  ],
+  "timeout_seconds": 180,
+  "changed_fields": ["llm_context_review"],
+  "requires_model": true
+}

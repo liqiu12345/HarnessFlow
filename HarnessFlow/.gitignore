@@ -1,0 +1,6 @@
+workspaces/
+config.local.ps1
+secrets.local.ps1
+*.log
+.DS_Store
+Thumbs.db

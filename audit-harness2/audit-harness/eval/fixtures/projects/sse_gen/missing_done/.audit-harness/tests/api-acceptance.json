@@ -1,0 +1,33 @@
+{
+  "id": "sse-gen-v1",
+  "tests": [
+    {
+      "id": "success_stream",
+      "name": "success stream",
+      "method": "GET",
+      "path": "/stream",
+      "expected_status": 200,
+      "response_mode": "sse",
+      "expected_events": [
+        "content",
+        "done"
+      ],
+      "category": "happy_path"
+    },
+    {
+      "id": "fail_stream",
+      "name": "fail stream",
+      "method": "GET",
+      "path": "/stream",
+      "query": {
+        "mode": "fail"
+      },
+      "expected_status": 200,
+      "response_mode": "sse",
+      "expected_events": [
+        "error"
+      ],
+      "category": "happy_path"
+    }
+  ]
+}

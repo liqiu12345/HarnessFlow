@@ -1,0 +1,17 @@
+# Prompts 套件生成 Skill：输出可被 Claude Code / Cursor 直接消费的提示词包
+id: prompts-generator
+version: "1.0.0"
+label: 提示词套件生成规范
+description: Claude Code 提示词套件的结构模板与写作规则
+applies_to:
+  - prompts
+  - optimize-prompts
+artifacts:
+  - path: instructions.md                    # 生成总指令
+    role: instructions
+  - path: references/prompts-template.md     # 套件结构模板
+    role: template
+  - path: references/writing-rules.md        # 写作与可执行性规则
+    role: reference
+enabled: true
+priority: 10

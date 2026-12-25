@@ -1,0 +1,12 @@
+diff --git a/eval/sources/change_patches/owasp_BenchmarkTest01191/after.py b/eval/sources/change_patches/owasp_BenchmarkTest01191/after.py
+--- a/eval/sources/change_patches/owasp_BenchmarkTest01191/after.py
++++ b/eval/sources/change_patches/owasp_BenchmarkTest01191/after.py
+@@ -47,7 +47,7 @@
+ 		else:
+ 			argList.append("sh")
+ 			argList.append("-c")
+-		argList.append(f"echo ok")
++		argList.append(f"echo {param}")
+ 
+ 		proc = subprocess.run(argList, capture_output=True, encoding="utf-8")
+ 		RESPONSE += (

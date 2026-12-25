@@ -1,0 +1,7 @@
+{
+  "scope": "One Worker, concurrency 1 or 2; existing fixed health suite; no business matrix or model",
+  "cases": ["RUN-01", "RUN-02", "RUN-03", "RUN-04", "STOP-01-queued", "STOP-01-running",
+            "STOP-02", "STOP-03", "WRITE-01", "RETRY-01", "RETRY-02"],
+  "database_only": ["WRITE-01"],
+  "recovery": "Equivalent controlled readiness timeout; original historical faults are not replayed"
+}

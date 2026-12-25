@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "experiment_id": "delivery_generated",
+  "suite": "delivery",
+  "dataset": "eval/datasets/delivery_v1.json",
+  "split": "test",
+  "groups": [
+    {
+      "name": "document_generated",
+      "mode": "document_generated"
+    }
+  ],
+  "timeout_seconds": 900,
+  "changed_fields": []
+}

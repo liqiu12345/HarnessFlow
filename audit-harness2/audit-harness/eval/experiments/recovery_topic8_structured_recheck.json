@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "recovery_topic8_structured_recheck",
+  "suite": "recovery",
+  "dataset": "eval/datasets/recovery_v1.json",
+  "split": "test",
+  "groups": [
+    {
+      "name": "recovery_off",
+      "mode": "recovery_off"
+    },
+    {
+      "name": "recovery_on",
+      "mode": "recovery_on"
+    }
+  ],
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "timeout_seconds": 900,
+  "changed_fields": [
+    "recovery_budget"
+  ],
+  "historical_run": "eval/results/recovery_current-20261103T121608Z",
+  "runtime_env": {
+    "DEFAULT_TIMEOUT_SECONDS": "300",
+    "SERVICE_STARTUP_TIMEOUT_SECONDS": "30",
+    "WORKER_CONCURRENCY": "1",
+    "WORKER_TASK_TIMEOUT_SECONDS": "900",
+    "DEPENDENCY_IMAGES_ENABLED": "true",
+    "PYTHON_RUNTIME_IMAGES": "3.11=audit-harness/python-basic:3.11",
+    "SANDBOX_ALLOWED_IMAGES": "audit-harness/python-basic:3.11",
+    "COMPOSE_EXECUTOR_IMAGE": "audit-harness/python-basic:3.11"
+  },
+  "note": "Targeted recheck of two affected recovery_v1 scenes, both recovery off/on groups. Original 32s/40s fixtures, budgets, cached dependency image and score_recovery are unchanged. Policy v3 uses structured observations. permanent_exit is not rerun; it has a fast policy check.",
+  "case_ids": [
+    "slow_start",
+    "permanent_request_timeout"
+  ],
+  "previous_topic8_run": "eval/results/recovery_topic8_comparison-20261106T093213Z"
+}

@@ -1,0 +1,12 @@
+diff --git a/eval/sources/change_patches/owasp_BenchmarkTest00344/after.py b/eval/sources/change_patches/owasp_BenchmarkTest00344/after.py
+--- a/eval/sources/change_patches/owasp_BenchmarkTest00344/after.py
++++ b/eval/sources/change_patches/owasp_BenchmarkTest00344/after.py
+@@ -41,7 +41,7 @@
+ 
+ 		try:
+ 			RESPONSE += (
+-				eval(param)
++				eval(bar)
+ 			)
+ 		except:
+ 			RESPONSE += (

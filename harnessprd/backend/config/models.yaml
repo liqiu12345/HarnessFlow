@@ -1,0 +1,33 @@
+# =============================================================================
+# 模型物理上限配置（来自官方文档，人工维护）
+# 用途：token_estimator / llm 侧做上下文预算时查表
+# 换模型时改这里，不必改 .env 里的业务逻辑
+# =============================================================================
+models:
+  # DeepSeek Flash（当前官方主名 deepseek-flash = V4.1-Flash）
+  deepseek-flash:
+    provider: openai_compatible   # 走 OpenAI 兼容客户端
+    context_window: 1000000       # 总上下文上限（输入+输出估算用）
+    max_output_tokens: 384000     # 单次最大输出
+    encoding: cl100k_base         # tiktoken 编码名，用于本地估算
+
+  # 旧名 / 别名 → 统一落到 deepseek-flash
+  deepseek-v4-flash:
+    alias_of: deepseek-flash
+  deepseek-chat:
+    alias_of: deepseek-flash
+  deepseek-reasoner:
+    alias_of: deepseek-flash
+
+  # Anthropic Claude 3.5 Sonnet（带日期后缀的稳定版 id）
+  claude-3-5-sonnet-20241022:
+    provider: anthropic
+    context_window: 200000
+    max_output_tokens: 8192
+    encoding: cl100k_base
+
+  # 未登记模型时的兜底预算（偏保守，避免超限）
+  default:
+    context_window: 60000
+    max_output_tokens: 8192
+    encoding: cl100k_base

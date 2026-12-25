@@ -1,0 +1,20 @@
+[
+  {
+    "id": "g1",
+    "query": "PRD writing rules MVP features",
+    "relevant_collections": ["skills"],
+    "relevant_terms": ["MVP", "writing", "PRD"]
+  },
+  {
+    "id": "g2",
+    "query": "api docs authentication endpoints",
+    "relevant_collections": ["skills"],
+    "relevant_terms": ["API", "auth", "endpoint"]
+  },
+  {
+    "id": "g3",
+    "query": "engineering prompts system prompt",
+    "relevant_collections": ["skills"],
+    "relevant_terms": ["prompt", "system"]
+  }
+]

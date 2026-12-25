@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "repeats": 1,
+  "concurrency": 1,
+  "cache": "record_only",
+  "memory": {
+    "project": "empty",
+    "cross_project": "empty"
+  },
+  "experiment_id": "review_current",
+  "suite": "review",
+  "dataset": "eval/datasets/review_v1.json",
+  "split": "test",
+  "groups": [
+    {
+      "name": "baseline",
+      "mode": "ast_current"
+    }
+  ],
+  "timeout_seconds": 120,
+  "changed_fields": []
+}

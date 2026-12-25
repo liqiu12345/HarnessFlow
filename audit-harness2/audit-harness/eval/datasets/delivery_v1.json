@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "delivery_v1",
+  "suite": "delivery",
+  "cases": [
+    {
+      "case_id": "session_api_correct",
+      "family_id": "session_api",
+      "split": "test",
+      "project": "session_api",
+      "version": "correct",
+      "role": "correct",
+      "source_dir": "eval/fixtures/projects/session_api/correct",
+      "submit_to_audit": true,
+      "oracle": "expressible",
+      "preset_assertions": [],
+      "contract": "eval/fixtures/projects/session_api/correct/API.md"
+    },
+    {
+      "case_id": "session_api_save_not_persisted",
+      "family_id": "session_api",
+      "split": "test",
+      "project": "session_api",
+      "version": "save_not_persisted",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/session_api/save_not_persisted",
+      "submit_to_audit": true,
+      "oracle": "expressible",
+      "preset_assertions": [
+        "read_created"
+      ],
+      "contract": "eval/fixtures/projects/session_api/save_not_persisted/API.md"
+    },
+    {
+      "case_id": "session_api_update_ignored",
+      "family_id": "session_api",
+      "split": "test",
+      "project": "session_api",
+      "version": "update_ignored",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/session_api/update_ignored",
+      "submit_to_audit": true,
+      "oracle": "expressible",
+      "preset_assertions": [
+        "read_updated"
+      ],
+      "contract": "eval/fixtures/projects/session_api/update_ignored/API.md"
+    },
+    {
+      "case_id": "session_api_delete_still_visible",
+      "family_id": "session_api",
+      "split": "test",
+      "project": "session_api",
+      "version": "delete_still_visible",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/session_api/delete_still_visible",
+      "submit_to_audit": true,
+      "oracle": "expressible",
+      "preset_assertions": [
+        "read_deleted"
+      ],
+      "contract": "eval/fixtures/projects/session_api/delete_still_visible/API.md"
+    },
+    {
+      "case_id": "async_docs_correct",
+      "family_id": "async_docs",
+      "split": "test",
+      "project": "async_docs",
+      "version": "correct",
+      "role": "correct",
+      "source_dir": "eval/fixtures/projects/async_docs/correct",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [],
+      "contract": "eval/fixtures/projects/async_docs/correct/API.md"
+    },
+    {
+      "case_id": "async_docs_missing_result",
+      "family_id": "async_docs",
+      "split": "test",
+      "project": "async_docs",
+      "version": "missing_result",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/async_docs/missing_result",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [
+        "result_present"
+      ],
+      "contract": "eval/fixtures/projects/async_docs/missing_result/API.md"
+    },
+    {
+      "case_id": "async_docs_stuck_running",
+      "family_id": "async_docs",
+      "split": "test",
+      "project": "async_docs",
+      "version": "stuck_running",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/async_docs/stuck_running",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [
+        "terminal_status"
+      ],
+      "contract": "eval/fixtures/projects/async_docs/stuck_running/API.md"
+    },
+    {
+      "case_id": "async_docs_wrong_task",
+      "family_id": "async_docs",
+      "split": "test",
+      "project": "async_docs",
+      "version": "wrong_task",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/async_docs/wrong_task",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [
+        "result_matches_prompt"
+      ],
+      "contract": "eval/fixtures/projects/async_docs/wrong_task/API.md"
+    },
+    {
+      "case_id": "sse_gen_correct",
+      "family_id": "sse_gen",
+      "split": "test",
+      "project": "sse_gen",
+      "version": "correct",
+      "role": "correct",
+      "source_dir": "eval/fixtures/projects/sse_gen/correct",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [],
+      "contract": "eval/fixtures/projects/sse_gen/correct/API.md"
+    },
+    {
+      "case_id": "sse_gen_missing_done",
+      "family_id": "sse_gen",
+      "split": "test",
+      "project": "sse_gen",
+      "version": "missing_done",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/sse_gen/missing_done",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [
+        "done_after_content"
+      ],
+      "contract": "eval/fixtures/projects/sse_gen/missing_done/API.md"
+    },
+    {
+      "case_id": "sse_gen_wrong_order",
+      "family_id": "sse_gen",
+      "split": "test",
+      "project": "sse_gen",
+      "version": "wrong_order",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/sse_gen/wrong_order",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [
+        "content_before_done"
+      ],
+      "contract": "eval/fixtures/projects/sse_gen/wrong_order/API.md"
+    },
+    {
+      "case_id": "sse_gen_error_then_done",
+      "family_id": "sse_gen",
+      "split": "test",
+      "project": "sse_gen",
+      "version": "error_then_done",
+      "role": "defect",
+      "source_dir": "eval/fixtures/projects/sse_gen/error_then_done",
+      "submit_to_audit": false,
+      "oracle": "oracle_not_expressible",
+      "preset_assertions": [
+        "fail_without_done"
+      ],
+      "contract": "eval/fixtures/projects/sse_gen/error_then_done/API.md"
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+================================================================================
+coding-harness-1base 源码拆解（快速吃透指南）
+生成日期：2026-12-24
+================================================================================
+
+一、项目一句话定位
+--------------------------------------------------------------------------------
+这是一个「本地编程编排 Agent」：把用户需求/审计报告拆成串行 Task，
+交给 Codex / DeepSeek / Claude 等执行器改代码，再做验收审查，
+全程把 Run / Task / 事件 / 报告落盘到目标项目的 .coding-agent/ 目录。
+
+包名（pyproject）：coding-agent
+CLI 入口：coding-agent  → app.cli.main:app
+Web 入口：coding-agent-web → app.web.__main__:main
+
+
+二、建议阅读顺序（按调用链，不要按字母序）
+--------------------------------------------------------------------------------
+1) 入口与配置
+   app/cli/main.py → cli/commands/* → core/config.py
+
+2) 主编排心脏
+   services/run_service.py
+   domain/enums.py + domain/state_machine.py
+
+3) 规划链路
+   services/planning_service.py
+   planners/factory.py → llm.py / simple.py
+   planners/strategy_loader.py + strategies/*.md
+   llm/openai_client.py
+
+4) 执行链路
+   executors/factory.py → codex.py / deepseek.py / claude.py
+   executors/cli.py（流式 CLI 公共基类）
+   executors/codex_backend.py（Codex+DeepSeek 隔离配置）
+
+5) 审查链路
+   reviewers/factory.py → command.py / basic.py
+
+6) 持久化与产物
+   models/* + db/session.py + repositories/*
+   services/progress_service.py + report_service.py
+   core/paths.py
+
+7) 辅助能力
+   git/*、utils/*、schemas/*、web/*、eval/*
+
+
+三、总体架构与逻辑关系（一张脑图）
+--------------------------------------------------------------------------------
+┌─────────────┐     ┌──────────────────┐     ┌─────────────────────┐
+│ CLI / Web   │ ──► │   RunService     │ ──► │ PlanningService     │
+│ create/update│     │  主编排器        │     │ + Planner(LLM/Simple)│
+└─────────────┘     └────────┬─────────┘     └──────────┬──────────┘
+                             │                          │
+                             │ Plan → TaskService       │ strategy.md
+                             ▼                          ▼
+                    ┌──────────────────┐     ┌─────────────────────┐
+                    │ 串行执行 Tasks   │◄─── │ SQLite: runs/tasks  │
+                    │ Executor 改代码  │     │ + runs/<id>/ 产物   │
+                    │ Reviewer 验收    │     └─────────────────────┘
+                    └──────────────────┘
+                             │
+                             ▼
+                    ReportService → report.md
+                    ProgressService → events.jsonl + 终端
+
+核心设计原则：
+- 插件式三件套：Planner / Executor / Reviewer，都用 Factory + 抽象基类。
+- 状态机硬约束：Run/Task 非法跳转直接抛 StateTransitionError。
+- 产物优先：一次 Run 的可追溯性在磁盘（plan/events/report/logs），DB 存状态。
+- 安全边界：脱敏密钥、Git 不自动 push、验证命令有超时、路径要求绝对路径。
+
+
+四、一次完整 Run 的时序（create / update 共用 _run）
+--------------------------------------------------------------------------------
+1. 校验 max_tasks；bootstrap 目标目录（create 可建空目录，update 必须已存在）
+2. Git 预检 → 写 git_before.json；建 run_id；建 .coding-agent/runs/<run_id>/
+3. 打开项目级 SQLite；插入 Run（PENDING）
+4. 校验策略文件、执行器可用性、update 模式/审计报告；加载 memory.md
+5. PLANNING：PlanningService.create_plan → 写 plan.json.tmp
+6. TaskService.tasks_from_plan → 落库 tasks；原子 rename 为 plan.json
+7. RUNNING：按 order_index 串行执行每个 Task
+   对每个 Task：最多 max_task_attempts 次
+     a) Executor.execute（带重试反馈 + 已完成任务上下文）
+     b) Reviewer.review（基础检查 / 验证命令）
+     c) 通过 → PASSED；失败且还有次数 → 构造 RetryFeedback 再试
+     d) 最终失败 → FAILED，后续 Task 全部 SKIPPED（fail-fast）
+8. Git 后检 → git_after.json；可选本地 commit（永不 push）
+9. SUCCESS 或 FAILED；ReportService.generate → report.md
+
+
+五、按目录拆解有意义的代码文件
+--------------------------------------------------------------------------------
+
+【0. 工程元数据】
+
+pyproject.toml
+  - 定义包名 coding-agent、依赖（typer/rich/pydantic/SQLAlchemy/openai/fastapi…）
+  - console_scripts：coding-agent / coding-agent-web
+  - packages：app*、eval*
+
+README.md
+  - 安装、Planner/Executor/Reviewer 配置说明（DeepSeek + Codex 主路径）
+
+.env.example
+  - 环境变量模板（API Key、模型、默认执行器等）
+
+strategies/skeleton-first.md
+  - 默认拆分策略文案：先骨架（≤3 个对外接口），再按功能拆分，最多 6 任务硬顶 8
+
+migrations/
+  - Alembic 初始表结构（runs / tasks / events）；运行时也会 create_all 兜底
+
+
+【1. 入口层 app/cli/】
+
+app/cli/main.py
+  - Typer 根应用，挂载 create / update / status / report 四个子命令模块
+
+app/cli/commands/create.py
+  - coding-agent create：组装 RunService.create(...)
+  - 参数：path、requirement、strategy、max_tasks、max_attempts、executor、
+    require_clean_git_worktree、commit_on_success、output
+  - 非 SUCCESS 退出码 1；UsageError 退出码 2
+
+app/cli/commands/update.py
+  - coding-agent update：RunService.update(...)
+  - 多 --update-mode（requirement | audit-report）与 --audit-report
+
+app/cli/commands/status.py
+  - 只读：打开已有 DB，打印 Run 状态与各 Task 摘要
+
+app/cli/commands/report.py
+  - 只读：打印 .coding-agent/runs/<run_id>/report.md
+
+app/cli/validation.py
+  - Typer callback：校验 max_tasks / max_attempts 硬上限
+
+
+【2. 配置与基础设施 app/core/】
+
+app/core/config.py
+  - pydantic-settings：从环境/.env 加载全部默认值
+  - 关键项：default_executor=codex、default_planner=openai、default_reviewer=command
+  - Codex+DeepSeek：codex_use_deepseek_backend、codex_home、codex_model
+  - 超时：executor_timeout_seconds、verification_timeout_seconds
+
+app/core/paths.py
+  - 强制绝对路径；定义 .coding-agent/、runs/、db 路径
+  - ensure_agent_dir：创建目录并写 * 到 .gitignore，避免污染用户 Git
+
+app/core/exceptions.py
+  - 异常树：CodingAgentError → Validation/Usage/Bootstrap/ProjectValidation/StateTransition
+
+app/core/limits.py
+  - HARD_MAX_TASKS=8、HARD_MAX_TASK_ATTEMPTS=4
+
+app/core/time.py
+  - naive_utcnow()：库表约定存「无时区的 UTC」
+
+
+【3. 领域层 app/domain/】
+
+app/domain/enums.py
+  - RunStatus：PENDING → PLANNING → RUNNING → SUCCESS|FAILED|CANCELED
+  - TaskStatus：PENDING → RUNNING → REVIEWING → PASSED|FAILED；或 SKIPPED
+  - ReviewStatus：PASSED / FAILED / WARNING
+  - RunCommand：create / update；UpdateMode：requirement / audit-report
+
+app/domain/state_machine.py
+  - WorkflowStateMachine：合法迁移表 + 副作用（started_at/finished_at/updated_at）
+  - transition_run / transition_task
+  - update_task_review：REVIEWING 期间写审查元数据但不伪装成状态迁移
+    （方便重试时从 REVIEWING → RUNNING）
+
+
+【4. 数据模型与持久化】
+
+app/db/base.py
+  - SQLAlchemy DeclarativeBase
+
+app/db/session.py
+  - 每个目标项目一份 SQLite：.coding-agent/coding-agent.db
+  - create_session_factory：create_all + sessionmaker
+  - open_existing_session_factory：status 命令用，库不存在则报错
+
+app/models/run.py
+  - runs 表：命令、路径、需求、策略、执行器、状态、当前/完成/失败 task id 列表等
+
+app/models/task.py
+  - tasks 表：归属 run、顺序、描述、scope、验收标准、verification_commands、
+    执行/审查结果字段；(run_id, order_index) 唯一
+
+app/models/event.py
+  - events 表模型存在，但主路径事件主要写 JSONL（ProgressService），此表偏兼容/扩展
+
+app/repositories/run_repository.py
+  - add / get
+
+app/repositories/task_repository.py
+  - add_all / list_by_run（按 order_index）
+
+app/repositories/event_repository.py
+  - add（当前主编排几乎不走它）
+
+
+【5. Schema（进程内 DTO，非 ORM）app/schemas/】
+
+schemas/plan.py
+  - Plan：规划结果（tasks、是否截断、未处理审计项等）
+
+schemas/task.py
+  - CodingTask：规划出的任务 DTO
+  - ExecutionContext / ExecutionResult：执行器输入输出
+  - ReviewContext / ReviewResult：审查输入输出
+  - RetryFeedback：失败后回注给下一次 attempt 的日志摘录+发现
+  - CompletedTaskContext：同 Run 内已通过任务的摘要，传给后续 Executor
+
+schemas/run.py
+  - AuditItem / AuditReport：审计报告结构化结果
+
+schemas/git.py
+  - GitSnapshot / GitCommitResult
+
+schemas/progress.py
+  - ProgressEvent：终端 + events.jsonl 事件结构
+
+schemas/report.py
+  - ReportSummary（轻量）
+
+
+【6. 服务层 app/services/ —— 业务编排】
+
+app/services/run_service.py  ★最重要，读透它等于读透半个项目
+  - create() / update() → 统一进 _run()
+  - _plan_and_execute()：规划、落任务、执行、Git、报告
+  - _execute_tasks()：串行 + 重试 + fail-fast 跳过
+  - _execute_attempt / _review_attempt：执行与审查异常都转成失败结果，不炸进程
+  - _build_retry_feedback：截断+脱敏后的回注
+  - _bootstrap_* / _validate_project_inputs：目录与输入校验
+  - _load_project_memory：读 .coding-agent/memory.md（只读上下文）
+  - Git dirty 策略：默认警告；可强制失败；成功提交会跳过「运行前已 dirty」的工作区
+
+app/services/planning_service.py
+  - 加载 strategy 文本 → 调 Planner.plan → 写 plan.json.tmp（脱敏）
+
+app/services/task_service.py
+  - Plan.tasks → ORM Task 列表（挂上 executor_type）
+
+app/services/progress_service.py
+  - emit()：写 events.jsonl；human 模式 Rich 打印，jsonl 模式 stdout 一行一条
+  - 消息与 payload 一律脱敏
+
+app/services/report_service.py
+  - 汇总 Run/Task/attempts/Git/计划/审计覆盖 → 中文 report.md
+
+
+【7. 规划器 app/planners/】
+
+app/planners/base.py
+  - Planner 抽象：plan(...) → Plan
+
+app/planners/factory.py
+  - DEFAULT_PLANNER=openai → LLMPlanner（缺 API Key 直接失败，不静默降级）
+  - DEFAULT_PLANNER=simple → SimplePlanner（离线/单测逃生口）
+
+app/planners/llm.py
+  - 调 OpenAI-compatible JSON；校验 schema；截断到 max_tasks；生成 task_id/order_index
+  - system/user prompt 约束：串行、具体、create 先骨架、update 先分析影响面
+
+app/planners/simple.py
+  - 规则拆分：审计项一对一；create 用正则抽技术栈与功能；update 三步模板
+  - 不依赖网络，方便测试
+
+app/planners/strategy_loader.py
+  - 从仓库 strategies/<name>.md 读策略说明（相对包路径，不依赖 cwd）
+
+
+【8. LLM 客户端 app/llm/】
+
+app/llm/base.py
+  - LLMMessage + LLMClient.complete_json 抽象
+
+app/llm/openai_client.py
+  - OpenAI SDK chat.completions + response_format=json_object
+  - 通过 base_url 可接 DeepSeek 等兼容服务
+
+
+【9. 执行器 app/executors/】
+
+app/executors/base.py
+  - CodingExecutor.execute(task, context, on_output?) → ExecutionResult
+
+app/executors/factory.py
+  - codex | claude | deepseek 三种
+
+app/executors/cli.py  ★CLI 类执行器公共实现
+  - StreamingCliExecutor：拼中文 prompt（任务+验收+memory+已完成任务+重试反馈）
+  - subprocess 流式读 stdout → executor.log + on_output
+  - start_new_session + 超时 kill 进程组（Windows 退化为 process.kill）
+
+app/executors/codex.py
+  - CodexExecutor：codex exec --sandbox workspace-write ...
+  - 若开启 DeepSeek 后端：subprocess_env → 隔离 CODEX_HOME
+
+app/executors/codex_backend.py
+  - 在 ~/.coding-agent/codex-home-deepseek 写 config.toml + models.json
+  - 不污染用户全局 ~/.codex；模型别名 deepseek-v4-flash → deepseek-flash
+  - wire_api=responses；bearer token 来自 OPENAI_API_KEY
+
+app/executors/claude.py
+  - ClaudeExecutor：claude -p --permission-mode ...
+  - 启动时校验 permission_mode 枚举，避免拼写错误拖到每个 attempt 才发现
+
+app/executors/deepseek.py  ★无需 Codex CLI 的逃生口
+  - 进程内 tool loop：list_dir / read_file / write_file / finish
+  - 复用 CodexExecutor.build_prompt 拼任务说明
+  - 受 flow_policy 约束；相同内容连写 3 次自动停；有 max_rounds / 总超时
+  - 在 workspace 写预算用量文件，便于 Flow/外层监控
+
+app/executors/flow_policy.py
+  - 读 .flow/tool_policy.json（或 .hub 旧路径 / 环境变量）
+  - 过滤工具、路径拒绝正则、workspace jail
+
+
+【10. 审查器 app/reviewers/】
+
+app/reviewers/base.py
+  - Reviewer.review(task, result, context) → ReviewResult
+
+app/reviewers/factory.py
+  - basic | command（默认 command）
+
+app/reviewers/basic.py
+  - 只看执行是否 success 且 summary 非空
+
+app/reviewers/command.py
+  - 先 BasicReviewer；若有 verification_commands 则 shell 顺序执行
+  - 超时杀进程组；写 verification.log
+  - 智能改写：uvicorn/curl/后台 & 等不适合同步验收的命令 → import smoke / pytest
+  - git「不是仓库」对 git status 类命令 soft-pass
+
+
+【11. Git app/git/】
+
+app/git/base.py
+  - GitInspector：inspect / commit 抽象
+
+app/git/command.py
+  - CommandGitInspector：porcelain 状态、diff 摘要、受影响文件（排除 .coding-agent）
+  - commit：git add（排除 .coding-agent）→ commit；永不 push
+
+
+【12. 工具 app/utils/】
+
+app/utils/redaction.py
+  - 输出边界脱敏：Bearer、赋值密钥、sk-/ghp_/AKIA 等；结构化 payload 递归处理
+
+app/utils/audit.py
+  - 加载 md/txt/json 审计报告 → 按严重级别排序的 AuditItem 列表
+
+app/utils/text.py
+  - truncate_text（可保留尾部，用于日志摘录）
+
+app/utils/jsonl.py
+  - append_jsonl
+
+app/utils/id_generator.py
+  - uuid4 字符串
+
+
+【13. Web 控制台 app/web/】
+
+app/web/__main__.py
+  - uvicorn 起 127.0.0.1:8765
+
+app/web/app.py
+  - FastAPI：创建 Run（后台线程调 RunService.create）、查状态/事件/报告、触发 eval
+  - 默认工作区 web-workspace/
+
+app/web/store.py
+  - 简易 JSON 索引 runs_index.json，把 web_id 映射到项目路径与 agent_run_id
+
+app/web/static/index.html
+  - 前端静态页（与 API 配合）
+
+
+【14. 评测 eval/】
+
+eval/runner.py
+  - 读 cases.json；对每个 case 调 RunService.create；再按断言检查文件/输出
+  - 写 eval/reports/*.json 与 latest.json
+
+eval/cases.json
+  - 评测用例定义
+
+
+六、磁盘产物布局（吃透调试必看）
+--------------------------------------------------------------------------------
+目标项目/
+  .coding-agent/
+    .gitignore          # 内容为 *，不进入用户 Git
+    coding-agent.db     # SQLite：runs / tasks
+    memory.md           # 可选，只读项目约定
+    runs/<run_id>/
+      input.md          # 需求（脱敏）
+      audit_report.md   # 审计原文（如有）
+      plan.json         # 规划结果
+      events.jsonl      # 进度事件流
+      git_before.json / git_after.json / git_commit.json
+      report.md         # 中文总结报告
+      tasks/<task_id>/
+        attempts.json
+        attempt-1/
+          executor.log
+          verification.log   # command reviewer 时
+          reviewer.log       # 审查异常时
+
+
+七、关键设计取舍（面试/理解加分）
+--------------------------------------------------------------------------------
+1. 「编排」与「编码」分离：Harness 管状态机、重试、验收、落盘；真正写代码交给外部 CLI 或 tool loop。
+2. Fail-fast 串行：一个 Task 最终失败则后续 SKIPPED，避免在错误地基上继续堆代码。
+3. 重试带上下文：失败摘要 + 日志尾部摘录回注到下一次 prompt，而不是盲目重跑。
+4. Codex + DeepSeek 双层：沙箱/工具循环用 Codex，模型用 DeepSeek；CODEX_HOME 隔离保护用户登录态。
+5. 验证命令信任边界：shell 执行 = 仅信任 Planner 与项目内容；超时与命令改写降低误杀。
+6. 输出一律脱敏：终端、events、report、retry feedback 都不该泄漏 API Key。
+
+
+八、快速定位「改哪里」对照表
+--------------------------------------------------------------------------------
+想改默认模型/执行器/超时     → app/core/config.py + .env
+想改拆任务 prompt           → app/planners/llm.py
+想改拆任务规则（离线）       → app/planners/simple.py / strategies/*.md
+想改 Codex 启动参数         → app/executors/codex.py
+想改 DeepSeek 工具策略       → app/executors/deepseek.py + flow_policy.py
+想改验收逻辑                 → app/reviewers/command.py
+想改重试次数/失败跳过策略     → app/services/run_service.py + config
+想改报告格式                 → app/services/report_service.py
+想加新 CLI 命令              → app/cli/commands/ + main.py 挂载
+想加新执行器                 → 实现 CodingExecutor + factory 注册
+
+
+九、最小心智模型（背下来即可）
+--------------------------------------------------------------------------------
+CLI → RunService → (Planner 出 Plan) → (Executor 改代码) → (Reviewer 验收)
+                 ↕ 状态机
+                 ↕ SQLite + runs/<id> 产物
+
+读文件优先级：
+  1. run_service.py
+  2. state_machine.py + enums.py
+  3. planners/llm.py + executors/cli.py + reviewers/command.py
+  4. 其余 factory / schema / utils 按需查
+
+================================================================================
+文件结束
+================================================================================

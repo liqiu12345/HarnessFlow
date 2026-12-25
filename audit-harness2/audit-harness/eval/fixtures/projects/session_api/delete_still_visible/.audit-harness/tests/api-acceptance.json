@@ -1,0 +1,98 @@
+{
+  "id": "session-fixed-v1",
+  "tests": [
+    {
+      "id": "create",
+      "name": "create",
+      "method": "POST",
+      "path": "/sessions",
+      "body": {
+        "title": "alpha"
+      },
+      "expected_status": 201,
+      "category": "chain",
+      "extract": {
+        "id": "id"
+      },
+      "assertions": [
+        {
+          "path": "title",
+          "operator": "equals",
+          "expected": "alpha"
+        }
+      ]
+    },
+    {
+      "id": "read_created",
+      "name": "read created",
+      "method": "GET",
+      "path": "/sessions/{{id}}",
+      "depends_on": [
+        "create"
+      ],
+      "expected_status": 200,
+      "category": "chain",
+      "assertions": [
+        {
+          "path": "title",
+          "operator": "equals",
+          "expected": "alpha"
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "name": "update",
+      "method": "PATCH",
+      "path": "/sessions/{{id}}",
+      "body": {
+        "title": "beta"
+      },
+      "depends_on": [
+        "read_created"
+      ],
+      "expected_status": 200,
+      "category": "chain"
+    },
+    {
+      "id": "read_updated",
+      "name": "read updated",
+      "method": "GET",
+      "path": "/sessions/{{id}}",
+      "depends_on": [
+        "update"
+      ],
+      "expected_status": 200,
+      "category": "chain",
+      "assertions": [
+        {
+          "path": "title",
+          "operator": "equals",
+          "expected": "beta"
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "name": "delete",
+      "method": "DELETE",
+      "path": "/sessions/{{id}}",
+      "depends_on": [
+        "read_updated"
+      ],
+      "expected_status": 200,
+      "category": "chain"
+    },
+    {
+      "id": "read_deleted",
+      "name": "read deleted",
+      "method": "GET",
+      "path": "/sessions/{{id}}",
+      "depends_on": [
+        "delete"
+      ],
+      "expected_status": 404,
+      "category": "chain"
+    }
+  ]
+}

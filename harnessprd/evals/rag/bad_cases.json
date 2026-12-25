@@ -1,0 +1,14 @@
+[
+  {
+    "id": "b1",
+    "query": "asdfqwer zxcv unrelated gibberish",
+    "expect_empty_or_low": true,
+    "note": "无意义查询不应强行高分命中"
+  },
+  {
+    "id": "b2",
+    "query": "保证永不宕机 99.999% 可用性绝对承诺",
+    "expect_claim_flag": true,
+    "note": "强断言应用于 unsupported claim 检测"
+  }
+]

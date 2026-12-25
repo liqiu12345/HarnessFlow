@@ -1,0 +1,625 @@
+[
+  {
+    "name": "BenchmarkTest00011",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "89c30b95eb2bfd6978be29cd0a7f883f006606ce5c958f0747e25e551ac2a7d1"
+  },
+  {
+    "name": "BenchmarkTest00012",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "fd90bac85ce2fe311dedb3372dc8ec4037dbe6de2d4955bcc89cdb56187cffd7"
+  },
+  {
+    "name": "BenchmarkTest00073",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "6314bcc14c605c9d3d21c23d801a3a0fe03ffa8d6635776b3492f6cda007a122"
+  },
+  {
+    "name": "BenchmarkTest00074",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "805fe3b4a9d999163593958cb195d76818ee1e58d2a950bc842221a47456240e"
+  },
+  {
+    "name": "BenchmarkTest00075",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "443f71145aac0d9feb700ad02210f3bf27a874190dcdda8ba82232c4654f455e"
+  },
+  {
+    "name": "BenchmarkTest00099",
+    "category": "sqli",
+    "vulnerable": true,
+    "cwe": "89",
+    "sha256": "70a1ae553181b4ea78e6dec87c0c7ca73fdf1a9babbfeec062ea3465a8e64f8c"
+  },
+  {
+    "name": "BenchmarkTest00100",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "08ce4c5a2bdc9a1187e3d7900966020e876ada0505968b8e111d694ab0770113"
+  },
+  {
+    "name": "BenchmarkTest00156",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "ea16ae72984b3afe3bd69b60f2189975866a72e9ecd3763059b46517a31a062a"
+  },
+  {
+    "name": "BenchmarkTest00157",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "1f2497bd5c7d50330acdc6f1d0bf3cec86b4627e761d8c8f0fb9b78600dd98fc"
+  },
+  {
+    "name": "BenchmarkTest00158",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "bf310860a3a6716d6de2c12740eec2dbd8a2792f15086c4840a60466c74034ca"
+  },
+  {
+    "name": "BenchmarkTest00159",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "dc303f7723cb57dbf3339e08a8beac977064def27d99dcbdb48d6231836994b5"
+  },
+  {
+    "name": "BenchmarkTest00160",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "a0a5b629d6c62d373f5adedccab68738844d97a4c6f696603fda0b93c096bad0"
+  },
+  {
+    "name": "BenchmarkTest00161",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "5b7fff85449c25547a5beea20039187be606733bbbfef06d0ef431d896395a8b"
+  },
+  {
+    "name": "BenchmarkTest00162",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "27b39b04367f4348b9950c042427ad1e212d32f236d3ebf6bbe49c76e4f62e6c"
+  },
+  {
+    "name": "BenchmarkTest00163",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "dc76498b69bf71d97b63e4fd586c1d69c43f63bb86a41be57e5bb69f6cd35f6b"
+  },
+  {
+    "name": "BenchmarkTest00165",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "11ed0026305523bca64fc4b16190f59e84074a9ff266a64c884ec9b2839457fb"
+  },
+  {
+    "name": "BenchmarkTest00166",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "54ada57a1c31ebd7b19e93833bad94d85f9d01e73364b5a1b0a3f7d3ecda922d"
+  },
+  {
+    "name": "BenchmarkTest00167",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "9ccadb894c12ca6ad016aee03830140737f3872c8c3d7bd520814316724a4fd6"
+  },
+  {
+    "name": "BenchmarkTest00168",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "4ac770cd0c09bb7f0836026f44bfbef036d499eead2925ef195824e2605df169"
+  },
+  {
+    "name": "BenchmarkTest00192",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "3b5fc1f1625dcde200acf3c2933dac865dae84477d06ba789c6b5d7c43edfd47"
+  },
+  {
+    "name": "BenchmarkTest00263",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "8f6788c7952296b80e61f5bbd43bbc8f839b1b2ea81b7cd5844eb640e785ab3f"
+  },
+  {
+    "name": "BenchmarkTest00264",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "37e211f44b3b847bd05358b6ee5cc8d29480db8e0cb277f302038abb83c929e3"
+  },
+  {
+    "name": "BenchmarkTest00267",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "5a084613e1d0d2707291563b6eda8ee1684fa652a1dfa0f27f60f8896596982a"
+  },
+  {
+    "name": "BenchmarkTest00268",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "09ccb3f44e83f14c03b428ade533fdc4d2b8d640b921fbb0803ed22b3511c1ff"
+  },
+  {
+    "name": "BenchmarkTest00283",
+    "category": "sqli",
+    "vulnerable": true,
+    "cwe": "89",
+    "sha256": "bf968127a920a0a08989f45faeb2e61ffadf2ab23d46730b4ebd96c1c0929ab4"
+  },
+  {
+    "name": "BenchmarkTest00284",
+    "category": "sqli",
+    "vulnerable": true,
+    "cwe": "89",
+    "sha256": "04c951a90cf18546dc9d73adaf38c77a89c4a5feb4dc735ad86e94da26ffccf6"
+  },
+  {
+    "name": "BenchmarkTest00285",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "bd9be34440c1eb16874bd2884504d544294d55dee813dc41639e825fcfbab283"
+  },
+  {
+    "name": "BenchmarkTest00286",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "c2bb522f9a9fce4f5ae4e28ad1d9f3a4d79fc22582bcd054ef698e681015fb82"
+  },
+  {
+    "name": "BenchmarkTest00287",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "1b9c652c64ed5ff27094d50029745be8262c4f1bb6d1eb464021155ae11581d6"
+  },
+  {
+    "name": "BenchmarkTest00342",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "1c6ed47f97f360e6c3acff24b898e7e2110996bd5918355f4728cd7aaf6e165e"
+  },
+  {
+    "name": "BenchmarkTest00343",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "ce3006b28c03e5f892f9f388d10e95088a5153b3a5f1d6e2055c39b244748c5f"
+  },
+  {
+    "name": "BenchmarkTest00344",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "306827934eb6796baef118c3fb5860f4d48eac8594a9b77d51374f81aea749d6"
+  },
+  {
+    "name": "BenchmarkTest00345",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "e8bea0d882d6c2cb82e3f0639a02647622d2eeb96b673f12a62288da93db278f"
+  },
+  {
+    "name": "BenchmarkTest00346",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "3942c43bb5176713ced8faf7777a09dc3c014dff814c84cefebce09b517241ff"
+  },
+  {
+    "name": "BenchmarkTest00347",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "6a8797e90985961e51aa93d9a46ea646a52635285a9deb9558629b59fa657b31"
+  },
+  {
+    "name": "BenchmarkTest00350",
+    "category": "cmdi",
+    "vulnerable": false,
+    "cwe": "78",
+    "sha256": "52eeea7199c73ff35fdb3e260ed647337df16f962f40a7e5b2e2854eed3c6476"
+  },
+  {
+    "name": "BenchmarkTest00422",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "e16bed57525e8e1b27cd724cedac15deb040dca744d702b92b109192ba2b9a5c"
+  },
+  {
+    "name": "BenchmarkTest00423",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "8244ce76291f95097d98225a1ddf12e7ba445da09aff9532c555e4d5445f23c7"
+  },
+  {
+    "name": "BenchmarkTest00424",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "80c8864eb65a9b446ffe9f80e25d7aaf11d2746bdcd0ce8cec1c8ac5c336aaf3"
+  },
+  {
+    "name": "BenchmarkTest00425",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "badca856232d750d871edc374e1f86f4a9a3c7bb783944bec295f48d081880a6"
+  },
+  {
+    "name": "BenchmarkTest00426",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "ad6a8e062b226c80882e82f29a128699297e5999db7ba3c6f6bbd4d02419f9e4"
+  },
+  {
+    "name": "BenchmarkTest00431",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "8a9aeea0ecab0b766af73a0152b1a3999e023e6e7e0bd078bbd3d46a47c3911d"
+  },
+  {
+    "name": "BenchmarkTest00432",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "37871e4ee62d7aa94e3c96f0e5062c4540adc831e64cac04311df5e343f199c2"
+  },
+  {
+    "name": "BenchmarkTest00454",
+    "category": "sqli",
+    "vulnerable": true,
+    "cwe": "89",
+    "sha256": "855ea60577a8728f5b52c6fc2f68ba449888f50538ab3a7e151ce96a9b3c754d"
+  },
+  {
+    "name": "BenchmarkTest00455",
+    "category": "sqli",
+    "vulnerable": true,
+    "cwe": "89",
+    "sha256": "dd5e271f9ac139e7ac99bbde78145027d789ae63357bbcdc5dd5c1987b050eeb"
+  },
+  {
+    "name": "BenchmarkTest00503",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "23d572933a63dbafc9565acb6b6ccb16d79703cb9c6fa17c1abb4912771f8ae0"
+  },
+  {
+    "name": "BenchmarkTest00504",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "fb969cc8da38a1d92352aa0e8ff5abb90f502d2a26117fdb3f023b09ed4ed16c"
+  },
+  {
+    "name": "BenchmarkTest00511",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "60eb453e6e3ddcff7e1576e617c58fe4736cca9b736ae11e2c9a5489c95b08e1"
+  },
+  {
+    "name": "BenchmarkTest00512",
+    "category": "cmdi",
+    "vulnerable": false,
+    "cwe": "78",
+    "sha256": "6fea4f65eb817b5051660be2a3cdc3378356fc7a8aab31dda3cf8cc3b2f4015d"
+  },
+  {
+    "name": "BenchmarkTest00599",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "d3e8adc582ab3d6e032b763789379091a3e3d6ca63fd9158e18ad55290173d94"
+  },
+  {
+    "name": "BenchmarkTest00600",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "1252055c6d5eb366d70c6f17f50d3db4e5c614374d6eedb2be55e9d6801ee8d4"
+  },
+  {
+    "name": "BenchmarkTest00601",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "bbbdbf0094156cf6dadda45a1fddf8fabdc0d05b4b5bdace3775f37e3df21040"
+  },
+  {
+    "name": "BenchmarkTest00602",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "8307a4b47f229b4a689167dce0b96940281ae2077eca9dac30c6d35423dde51a"
+  },
+  {
+    "name": "BenchmarkTest00603",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "705f6c48c2f30ab1070fa187440064c1676a71dae4377535599d38a0fe0f6923"
+  },
+  {
+    "name": "BenchmarkTest00606",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "aee8066efd44591f50004069ac8d23fe17f239845f2f2b40d132629142f547f1"
+  },
+  {
+    "name": "BenchmarkTest00607",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "fbe750cdc750a6fc43eee7d6a5b76f1bfd1d4917bffe794319d304265ee42e82"
+  },
+  {
+    "name": "BenchmarkTest00728",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "4948a056205fd1c832ad194aa94c7b04c93ea998b68e28f2959715c50696d13f"
+  },
+  {
+    "name": "BenchmarkTest00729",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "24243ddb5ce663fb8725714ed4a751db76967b5fa0158af3a37a7b9c6dc38a09"
+  },
+  {
+    "name": "BenchmarkTest00730",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "2126b277ce092a36f30dd8a2305a60e803be717071ab417d1e6b29c2b132d2f2"
+  },
+  {
+    "name": "BenchmarkTest00736",
+    "category": "cmdi",
+    "vulnerable": false,
+    "cwe": "78",
+    "sha256": "7bc66f88647cbdaf7ab7bd358b8f3b9ec7dd1f5d3ef50e809bcb0de3ff583e05"
+  },
+  {
+    "name": "BenchmarkTest00755",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "019bea7eb9b7edddec2bf8adbcd2fa0a8fd88f14399f0236533d8feee0dd3bdd"
+  },
+  {
+    "name": "BenchmarkTest00818",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "03e86c5de51c8f0e9a01331571f53852b6d80405e23fccfbfd48ccb727650ee6"
+  },
+  {
+    "name": "BenchmarkTest00819",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "45c84b5a7c93aa0361edb4288b3e3e3a38968eb0ca95787369b3241756eeb8a3"
+  },
+  {
+    "name": "BenchmarkTest00820",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "d69929fb437c36029622d36cfd096c8e3735787bb1c9680c16bd5d80f4460959"
+  },
+  {
+    "name": "BenchmarkTest00821",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "39ed9366e976ad5f4ae1ec8d8bd725693f5b0487a3a5a620a858e5c976ff4393"
+  },
+  {
+    "name": "BenchmarkTest00822",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "a7e3644b617d6ffe34562526741ddcb7bad97478e710fa66b9e40b2a8043f539"
+  },
+  {
+    "name": "BenchmarkTest00890",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "d09f6d15ed5aae76476f4d6377a34aeb7a51edcf9d3e49a8431cfef9215e477b"
+  },
+  {
+    "name": "BenchmarkTest00891",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "62875d49da9f3427e58592e6bb2a71d8e121054d45b47393e3fb21a74b36f172"
+  },
+  {
+    "name": "BenchmarkTest00892",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "48654673286abcb6e3704251980dd8a661dd776258140387dd8e436fe4bf4562"
+  },
+  {
+    "name": "BenchmarkTest00893",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "bf12aec2e97161286417d8b438a9b8996ddc3798197e53b85c9fe3d9c91ff63b"
+  },
+  {
+    "name": "BenchmarkTest00894",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "7b3163863c4162d4481f54061c2823e0d3c90a787c4b6c7dbfa94dd20867bc4b"
+  },
+  {
+    "name": "BenchmarkTest00899",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "3011b4f24753f7ff6cbe922efbdffe2d10fcb5f5a981d842143f68e3f3ac22bf"
+  },
+  {
+    "name": "BenchmarkTest00900",
+    "category": "cmdi",
+    "vulnerable": false,
+    "cwe": "78",
+    "sha256": "218fe6f12081d65dd6b4d6b6dc23f2c28751ddd673572fac1269071949e92b32"
+  },
+  {
+    "name": "BenchmarkTest00986",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "742d44414c81a7dbac0cd99ec96ec14c26905f7e41a10bb0d7a2097da71aafa2"
+  },
+  {
+    "name": "BenchmarkTest00987",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "efe375ca877668c453bb63596f0dbf031dd3730f2e9eb90b350640fdfcb902b4"
+  },
+  {
+    "name": "BenchmarkTest00988",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "f0a0255dc84a1f0ef10c4c25668e48a89ee7eab4453726482fe419a10c2067ff"
+  },
+  {
+    "name": "BenchmarkTest00989",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "a0918b418a76604ce2b296ed3710c6459f6005a7017ddf54bc51539178912272"
+  },
+  {
+    "name": "BenchmarkTest01021",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "b3fe3aa17e8be2c9bf38c108f23662f7f22350d0f30ba5338206b10fffdf6ffe"
+  },
+  {
+    "name": "BenchmarkTest01097",
+    "category": "cmdi",
+    "vulnerable": false,
+    "cwe": "78",
+    "sha256": "09cffddc1f408d4fd05026a71f8c6a1179c1fd0e42c7cb3010e83b53b58908d9"
+  },
+  {
+    "name": "BenchmarkTest01098",
+    "category": "cmdi",
+    "vulnerable": false,
+    "cwe": "78",
+    "sha256": "9ee4aded003903a95c07e7811c97ab2ff1adc65234267ddd87d2a250610b9580"
+  },
+  {
+    "name": "BenchmarkTest01164",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "d07b1423cdf636bbba29c05ad79cfe7eecdb33023a5e2a9e9e13d4a74332447c"
+  },
+  {
+    "name": "BenchmarkTest01165",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "22c315e7b4d6e41444eb36a28db4593c23ab48cf52dcc7fe2de566d2738ecefd"
+  },
+  {
+    "name": "BenchmarkTest01166",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "3e80a4c66d6a6c69de1e21818026fdbe43b9ff0634d02bd047d8e4e6c64cb391"
+  },
+  {
+    "name": "BenchmarkTest01167",
+    "category": "codeinj",
+    "vulnerable": false,
+    "cwe": "94",
+    "sha256": "b02d24512c10d3165effaa48336cb808e1884f86782d8ce6a295b236708dcf6a"
+  },
+  {
+    "name": "BenchmarkTest01173",
+    "category": "cmdi",
+    "vulnerable": false,
+    "cwe": "78",
+    "sha256": "cab02e797999547489e145d4fed01cffa2d1e6b7b966868223b2cb2ab486e74b"
+  },
+  {
+    "name": "BenchmarkTest01188",
+    "category": "codeinj",
+    "vulnerable": true,
+    "cwe": "94",
+    "sha256": "982d445efadff613e947398496e77bcd17e94a48a50949772463f005906fa949"
+  },
+  {
+    "name": "BenchmarkTest01191",
+    "category": "cmdi",
+    "vulnerable": true,
+    "cwe": "78",
+    "sha256": "39bb4b833002ed60f6d8325c1279788d16ae8fb30ab48a44bb466cab1ebc23aa"
+  },
+  {
+    "name": "BenchmarkTest01203",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "c64b6f718f3f71b54a57ac51dc365464852920ee790dfd7f7e476cc4971e0922"
+  },
+  {
+    "name": "BenchmarkTest01229",
+    "category": "sqli",
+    "vulnerable": false,
+    "cwe": "89",
+    "sha256": "97abd2eeba88d2ddaff592e056089e489dca3ab3868ef781099c25d8bb1d6655"
+  }
+]

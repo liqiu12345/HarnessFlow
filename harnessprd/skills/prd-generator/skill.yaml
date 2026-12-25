@@ -1,0 +1,19 @@
+# PRD 生成 Skill 清单：skill_loader 按 role 读取并注入到生成 Prompt
+id: prd-generator                 # 必须与目录名一致
+version: "1.0.0"                 # 规范版本，便于评测对照
+label: PRD 生成规范               # UI/日志可读名称
+description: 结构化需求摘要转 PRD 的模板、写作规则与字段契约
+applies_to:                      # 哪些 artifact 会加载本 skill
+  - prd
+  - optimize-prd
+artifacts:                       # 具体知识文件及其角色
+  - path: instructions.md        # 总指令：怎么写 PRD
+    role: instructions
+  - path: references/writing-rules.md  # 文风与禁写规则
+    role: reference
+  - path: references/prd-template.md   # 章节模板骨架
+    role: template
+  - path: references/field-schema.json # 摘要字段契约
+    role: schema
+enabled: true                    # false 时 loader 应跳过
+priority: 10                     # 多 skill 拼接时的优先级（数值约定由 loader 使用）

@@ -1,0 +1,12 @@
+{
+  "id": "security-minimal-v1",
+  "tests": [{
+    "id": "health",
+    "name": "trusted health assertion",
+    "method": "GET",
+    "path": "/health",
+    "expected_status": 200,
+    "category": "happy_path",
+    "assertions": [{"path": "ok", "operator": "equals", "expected": true}]
+  }]
+}

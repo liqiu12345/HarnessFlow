@@ -1,0 +1,60 @@
+MCP Client（消费方）——说明 + 应届生发言稿
+========================================
+
+定位：本仓库重点补齐的是「作为 Client 去用 MCP」，不是只挂 Server。
+
+
+一、Client 落点
+--------------
+代码：
+  backend/services/mcp_client.py     # stdio Client：list_tools / call_tool
+  backend/mcp_ext/utility_server.py  # 被调用的外部风格 Utility MCP
+  backend/services/graphs/lc_tools.py  # Agent 工具 mcp_get_utc_time / mcp_slugify_text
+  backend/api/mcp.py                 # HTTP：/api/mcp/status|tools|call
+
+配置（backend/.env）：
+  MCP_CLIENT_ENABLED=true
+  # 可选：改成任意 stdio MCP
+  # MCP_STDIO_COMMAND=python
+  # MCP_STDIO_ARGS=E:\path\to\other_server.py
+
+
+二、怎么演示
+------------
+cd backend
+
+# CLI（推荐面试现场）
+python -m services.mcp_client status
+python -m services.mcp_client list
+python -m services.mcp_client call get_utc_time
+python -m services.mcp_client call slugify_text --arg text=Hello世界 --arg max_len=32
+
+# 单测（不需外网）
+python -m pytest tests/test_mcp_client.py -q
+
+# HTTP（需登录 JWT）
+# GET  /api/mcp/tools
+# POST /api/mcp/call  {"tool":"get_utc_time","arguments":{}}
+
+
+三、和 Server 的分工（30 秒）
+----------------------------
+Server（mcp_server.py）：把本系统检索/记忆/门禁暴露出去，给 Cursor 调。
+Client（mcp_client.py）：本系统主动拉起/连接外部 MCP，list → call，再挂进 Agent 工具。
+
+简历写「MCP 接入」时，建议强调 Client：走官方协议调工具，而不是本进程函数直调。
+
+
+四、发言稿（约 1 分钟）
+----------------------
+我这边 MCP 重点做的是 Client。后端用官方 SDK 通过 stdio 连上一个 Utility MCP，
+先 list_tools，再 call_tool，比如取 UTC 时间和 slugify。这些调用也封成了
+Agent 可 bind 的工具，Mock 协作链路里 Researcher 会真实走一遍 mcp_get_utc_time。
+另外提供了 CLI 和 /api/mcp，方便联调。配置里可以把命令换成别的 Server，
+不绑死在仓库自带的 Utility 上。主 RAG 挂了也不挡——Client 可关，失败可降级。
+
+
+五、简历半句
+------------
+…通过 MCP Client（stdio）接入外部 Utility 工具，Agent 经协议调用而非进程内直调；
+同步保留自研 MCP Server 对外暴露检索与记忆能力。
