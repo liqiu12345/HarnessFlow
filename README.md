@@ -29,21 +29,16 @@
 └── audit-harness2/           # 审计（含 audit-harness/ 实现目录）
 ```
 
-本地默认约定：三个子系统与 `HarnessFlow/` **同级**（即本仓库根目录）。复制配置：
+本地默认约定：三个子系统与 `HarnessFlow/` **同级**。复制配置：
 
 ```powershell
 cd HarnessFlow
 Copy-Item config.example.ps1 config.local.ps1
-# 密钥请用环境变量或 secrets.local.ps1（已 gitignore），不要提交真实 Key
 ```
 
 更细的启动步骤见 [`HarnessFlow/README.md`](./HarnessFlow/README.md) 与各子目录 README。
 
-## 使用边界
 
-- 依赖本机 Docker / 模型 API / Codex 等外部条件；缺依赖时链路会降级或失败，属预期。
-- 种子账号、演示 Token 预算、规则包等服务于**可演示性**，不代表生产级多租户/合规方案。
-- 云厂商 API Key、LangSmith Key 等必须放在本机环境变量或 gitignore 文件中。
 
 ## License / 用途
 
